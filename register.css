@@ -1,0 +1,159 @@
+/* 🌸 FaeReads Register Page */
+body {
+  background: url("/images/login-bg.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Raleway', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* soft overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255, 248, 240, 0.6);
+  z-index: 0;
+}
+
+.register-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 40px 30px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(140, 85, 50, 0.25);
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: #4b2e1e;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #5c4033;
+  margin-bottom: 25px;
+}
+
+.form-control {
+  border-radius: 12px;
+  border: 1px solid #d3b8a1;
+  padding: 10px;
+}
+
+.btn-register {
+  background-color: #6d4c41;
+  color: #fff;
+  border-radius: 12px;
+  width: 100%;
+  padding: 10px;
+  transition: 0.3s;
+}
+
+.btn-register:hover {
+  background-color: #8d6e63;
+}
+
+/* Google button */
+.google-btn {
+  background-color: #fff;
+  color: #6d4c41;
+  border: 1px solid #6d4c41;
+  border-radius: 12px;
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.google-btn:hover {
+  background-color: #f1e0d1;
+}
+
+/* Login link */
+.login-link {
+  margin-top: 15px;
+  display: block;
+  color: #4b2e1e;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+  color: #5c4033;
+}
+
+/* Input focus glow — same cozy tone */
+input:focus {
+  border-color: #a67c52 !important;
+  box-shadow: 0 0 6px rgba(166, 124, 82, 0.4) !important;
+  outline: none;
+}
+/* 🌿 Responsive Design for Mobile */
+@media (max-width: 768px) {
+  body {
+    background-position: center;
+    background-attachment: scroll;
+  }
+
+  .login-card,
+  .register-card {
+    max-width: 90%;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(140, 85, 50, 0.25);
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .form-control {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .btn-login,
+  .btn-register,
+  .google-btn {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .signup-link,
+  .login-link {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  .login-card,
+  .register-card {
+    padding: 25px 18px;
+    border-radius: 12px;
+  }
+
+  .form-control,
+  .btn-login,
+  .btn-register,
+  .google-btn {
+    font-size: 0.85rem;
+  }
+}

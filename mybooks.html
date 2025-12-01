@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Books | FaeReads🌻</title>
+  <link rel="icon" type="image/png" href="../images/faereads-logo.png">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/mybooks.css">
+  <!-- Optional global styles -->
+  <link rel="stylesheet" href="../style.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+  <script>
+    fetch("navbar.html")
+      .then(r => r.ok ? r.text() : Promise.reject(r.status))
+      .then(html => { document.getElementById("navbar-placeholder").innerHTML = html; })
+      .catch(err => console.error("Navbar load error:", err));
+  </script>
+
+  <!-- Main content -->
+  <main class="container mt-4 mt-md-5 mb-5">
+    <!-- Header - Responsive stack on mobile -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+      <h2 class="mb-0 text-center text-md-start">📚 My Books</h2>
+      <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-end w-100 w-md-auto">
+        <button id="viewToggle" class="btn btn-outline-danger btn-sm">
+          <i class="fas fa-th-large d-none d-sm-inline"></i>
+          <span class="view-text">Grid</span>
+        </button>
+        <div class="dropdown">
+          <button class="btn btn-outline-danger btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="fas fa-sort d-none d-sm-inline"></i>
+            <span>Sort</span>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" data-sort="title">By Title</a></li>
+            <li><a class="dropdown-item" href="#" data-sort="author">By Author</a></li>
+            <li><a class="dropdown-item" href="#" data-sort="date">By Date Added</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats - Stack on mobile, 2x2 on tablet, 4 columns on desktop -->
+    <div class="row mb-4 g-3">
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3 text-center rounded h-100">
+          <h3 class="stat-number" id="totalBooks">0</h3>
+          <p class="stat-label mb-0">Total Books</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3 text-center rounded h-100">
+          <h3 class="stat-number" id="readingBooks">0</h3>
+          <p class="stat-label mb-0">Reading</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3 text-center rounded h-100">
+          <h3 class="stat-number" id="completedBooks">0</h3>
+          <p class="stat-label mb-0">Completed</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3 text-center rounded h-100">
+          <h3 class="stat-number" id="favoriteBooks">0</h3>
+          <p class="stat-label mb-0">Favorites</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Bar - Full width on mobile, centered on larger screens -->
+    <div class="row mb-4">
+      <div class="col-12 col-lg-8 col-xl-6 mx-auto">
+        <div class="input-group search-container">
+          <span class="input-group-text bg-transparent border-end-0">
+            <i class="fas fa-search"></i>
+          </span>
+          <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search your books...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Books Container - Responsive grid -->
+    <div id="myBooksContainer" class="row g-3 g-md-4 justify-content-center books-grid"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-5 d-none">
+      <div class="empty-icon mb-4">
+        <i class="fas fa-book-open fa-3x fa-4x"></i>
+      </div>
+      <h3 class="mb-3">Your bookshelf is empty</h3>
+      <p class="text-muted mb-4">Start building your collection by adding your favorite books!</p>
+      <a href="search.html" class="btn btn-danger">Find Books</a>
+    </div>
+
+    <!-- Back Button -->
+    <div class="text-center mt-5">
+      <a href="dashboard.html" class="btn btn-outline-danger">
+        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+      </a>
+    </div>
+  </main>
+
+  <!-- Book Details Modal - Responsive layout -->
+  <div class="modal fade" id="bookModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Book Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <!-- Image Section - Full width on mobile, sidebar on larger screens -->
+            <div class="col-12 col-md-4 text-center p-4 modal-image-section">
+              <img id="modalBookImage" src="" class="img-fluid rounded mb-3 modal-book-image" alt="Book Cover">
+              <div class="d-grid gap-2">
+                <button class="btn btn-outline-danger" id="toggleFavoriteBtn">
+                  <i class="far fa-heart"></i> <span class="favorite-text">Add to Favorites</span>
+                </button>
+                <button class="btn btn-outline-danger" id="toggleReadingStatusBtn">
+                  <i class="fas fa-book-open"></i> <span class="status-text">Mark as Reading</span>
+                </button>
+              </div>
+            </div>
+            <!-- Details Section - Full width on mobile -->
+            <div class="col-12 col-md-8 p-4">
+              <h3 id="modalBookTitle" class="mb-2 modal-book-title"></h3>
+              <p class="text-muted mb-3" id="modalBookAuthor"></p>
+              
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge status-badge" id="modalBookStatus">Status</span>
+                <span class="badge favorite-badge" id="modalBookFavorite">Favorite</span>
+              </div>
+              
+              <div class="mb-3">
+                <label for="bookProgress" class="form-label">Reading Progress: <span id="progressValue" class="progress-text">0%</span></label>
+                <div class="d-flex align-items-center">
+                  <input type="range" class="form-range flex-grow-1 me-2" id="bookProgress" min="0" max="100">
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label">Your Rating</label>
+                <div class="rating-stars">
+                  <i class="far fa-star" data-rating="1"></i>
+                  <i class="far fa-star" data-rating="2"></i>
+                  <i class="far fa-star" data-rating="3"></i>
+                  <i class="far fa-star" data-rating="4"></i>
+                  <i class="far fa-star" data-rating="5"></i>
+                </div>
+              </div>
+              
+              <div class="mb-3">
+                <label for="bookNotes" class="form-label">Notes</label>
+                <textarea class="form-control" id="bookNotes" rows="3" placeholder="Add your thoughts about this book..."></textarea>
+              </div>
+              
+              <div class="mb-3">
+                <label class="form-label">Date Added</label>
+                <p id="modalBookDate" class="text-muted mb-0"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-danger" id="saveBookDetails">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase + Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../script.js"></script>
+
+  <script>
+    // Initialize variables
+    let currentBooks = [];
+    let isGridView = true;
+    let currentSort = 'date';
+
+    // 🌸 Load My Books for current user
+    firebase.auth().onAuthStateChanged(user => {
+      if (user) {
+        loadBooks(user.uid);
+        setupEventListeners();
+      }
+    });
+
+    // Load books from Firestore
+    function loadBooks(userId) {
+      firebase.firestore()
+        .collection("books")
+        .where("userId", "==", userId)
+        .where("listType", "==", "mybooks")
+        .get()
+        .then(snapshot => {
+          const container = document.getElementById("myBooksContainer");
+          const emptyState = document.getElementById("emptyState");
+          
+          if (snapshot.empty) {
+            container.innerHTML = "";
+            emptyState.classList.remove("d-none");
+            updateStats({ total: 0, reading: 0, completed: 0, favorites: 0 });
+            return;
+          }
+          
+          emptyState.classList.add("d-none");
+          currentBooks = [];
+          
+          snapshot.forEach(doc => {
+            const book = doc.data();
+            book.id = doc.id;
+            // Set defaults for new features
+            book.status = book.status || 'want-to-read';
+            book.isFavorite = book.isFavorite || false;
+            book.progress = book.progress || 0;
+            book.rating = book.rating || 0;
+            book.notes = book.notes || '';
+            currentBooks.push(book);
+          });
+          
+          // Sort and display books
+          sortBooks(currentSort);
+          updateStats(calculateStats(currentBooks));
+        })
+        .catch(err => {
+          console.error("Error loading books:", err);
+          document.getElementById("myBooksContainer").innerHTML = 
+            "<p class='text-center text-muted py-4'>Error loading books. Please refresh the page.</p>";
+        });
+    }
+
+    // Calculate book statistics
+    function calculateStats(books) {
+      return {
+        total: books.length,
+        reading: books.filter(book => book.status === 'reading').length,
+        completed: books.filter(book => book.status === 'completed').length,
+        favorites: books.filter(book => book.isFavorite).length
+      };
+    }
+
+    // Update statistics display
+    function updateStats(stats) {
+      document.getElementById('totalBooks').textContent = stats.total;
+      document.getElementById('readingBooks').textContent = stats.reading;
+      document.getElementById('completedBooks').textContent = stats.completed;
+      document.getElementById('favoriteBooks').textContent = stats.favorites;
+    }
+
+    // Sort books based on selected criteria
+    function sortBooks(criteria) {
+      switch(criteria) {
+        case 'title':
+          currentBooks.sort((a, b) => a.title.localeCompare(b.title));
+          break;
+        case 'author':
+          currentBooks.sort((a, b) => a.author.localeCompare(b.author));
+          break;
+        case 'date':
+          currentBooks.sort((a, b) => {
+            if (a.dateAdded && b.dateAdded) {
+              return new Date(b.dateAdded) - new Date(a.dateAdded);
+            }
+            return 0;
+          });
+          break;
+      }
+      
+      renderBooks();
+    }
+
+    // Render books in the container
+    function renderBooks(booksToRender = currentBooks) {
+      const container = document.getElementById("myBooksContainer");
+      container.innerHTML = "";
+      
+      if (booksToRender.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-4">
+            <p class="text-muted">No books match your search.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      // Responsive column classes
+      const colClass = isGridView ? 
+        "col-6 col-sm-4 col-lg-3 col-xl-2" : // Grid view: 2 cols on mobile, 3 on sm, 4 on lg, 6 on xl
+        "col-12"; // List view: full width
+      
+      booksToRender.forEach(book => {
+        const card = createBookCard(book, colClass);
+        container.innerHTML += card;
+      });
+    }
+
+    // Create book card HTML
+    function createBookCard(book, colClass) {
+      const statusBadge = book.status ? 
+        `<span class="badge ${getStatusBadgeClass(book.status)}">${getStatusText(book.status)}</span>` : '';
+      
+      const favoriteIcon = book.isFavorite ? 
+        '<i class="fas fa-heart text-danger"></i>' : 
+        '<i class="far fa-heart"></i>';
+      
+      const progress = book.progress ? book.progress : 0;
+      const rating = book.rating ? book.rating : 0;
+      
+      if (isGridView) {
+        return `
+          <div class="${colClass}">
+            <div class="card shadow-sm book-card h-100" data-book-id="${book.id}">
+              <div class="card-img-container position-relative">
+                <img src="${book.image || 'https://via.placeholder.com/150'}" 
+                     class="card-img-top" alt="${book.title}"
+                     loading="lazy">
+                <div class="card-overlay">
+                  <button class="btn btn-sm btn-light view-details-btn" data-book-id="${book.id}" title="View Details">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-light favorite-btn" data-book-id="${book.id}" title="Toggle Favorite">
+                    ${favoriteIcon}
+                  </button>
+                </div>
+                ${statusBadge ? `<div class="position-absolute top-0 start-0 m-2">${statusBadge}</div>` : ''}
+              </div>
+              <div class="card-body d-flex flex-column">
+                <h6 class="card-title">${book.title}</h6>
+                <p class="card-text text-muted small">${book.author}</p>
+                ${rating > 0 ? `<div class="rating small mb-2">${generateStarRating(rating)}</div>` : ''}
+                ${progress > 0 ? `
+                  <div class="mt-auto">
+                    <div class="progress mb-1" style="height: 4px;">
+                      <div class="progress-bar" role="progressbar" style="width: ${progress}%"></div>
+                    </div>
+                    <small class="text-muted">${progress}%</small>
+                  </div>
+                ` : '<div class="mt-auto"></div>'}
+                <div class="d-flex justify-content-between gap-1 mt-2">
+                  <button class="btn btn-outline-danger btn-sm flex-fill" onclick="deleteBook('${book.id}')" title="Delete Book">
+                    <i class="fas fa-trash"></i>
+                    <span class="d-none d-sm-inline">Delete</span>
+                  </button>
+                  <button class="btn btn-outline-danger btn-sm flex-fill view-details-btn" data-book-id="${book.id}" title="View Details">
+                    <i class="fas fa-edit"></i>
+                    <span class="d-none d-sm-inline">Details</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // List view layout - optimized for mobile
+        return `
+          <div class="${colClass}">
+            <div class="card list-card mb-3 h-100" data-book-id="${book.id}">
+              <div class="row g-0 h-100">
+                <div class="col-4 col-md-2">
+                  <img src="${book.image || 'https://via.placeholder.com/150'}" 
+                       class="img-fluid rounded-start h-100 w-100" 
+                       alt="${book.title}" 
+                       style="object-fit: cover; min-height: 120px;">
+                </div>
+                <div class="col-8 col-md-10">
+                  <div class="card-body d-flex flex-column h-100 p-3">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <div class="flex-grow-1 me-2">
+                        <h6 class="card-title mb-1">${book.title}</h6>
+                        <p class="card-text text-muted small mb-2">${book.author}</p>
+                      </div>
+                      <div class="d-flex flex-column align-items-end gap-1">
+                        ${statusBadge}
+                        <button class="btn btn-sm btn-outline-danger favorite-btn" data-book-id="${book.id}" title="Toggle Favorite">
+                          ${favoriteIcon}
+                        </button>
+                      </div>
+                    </div>
+                    
+                    ${rating > 0 ? `<div class="rating small mb-2">${generateStarRating(rating)}</div>` : ''}
+                    
+                    ${progress > 0 ? `
+                      <div class="mt-auto">
+                        <div class="d-flex align-items-center mb-1">
+                          <div class="progress flex-grow-1 me-2" style="height: 6px;">
+                            <div class="progress-bar" role="progressbar" style="width: ${progress}%"></div>
+                          </div>
+                          <small class="text-muted">${progress}%</small>
+                        </div>
+                      </div>
+                    ` : ''}
+                    
+                    <div class="d-flex justify-content-between gap-2 mt-2">
+                      <button class="btn btn-outline-danger btn-sm flex-fill" onclick="deleteBook('${book.id}')">
+                        <i class="fas fa-trash"></i>
+                        <span class="d-none d-md-inline">Remove</span>
+                      </button>
+                      <button class="btn btn-outline-danger btn-sm flex-fill view-details-btn" data-book-id="${book.id}">
+                        <i class="fas fa-edit"></i>
+                        <span class="d-none d-md-inline">Details</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Helper functions
+    function generateStarRating(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+          stars += '<i class="fas fa-star text-warning small"></i>';
+        } else {
+          stars += '<i class="far fa-star text-warning small"></i>';
+        }
+      }
+      return stars;
+    }
+
+    function getStatusBadgeClass(status) {
+      switch(status) {
+        case 'reading': return 'bg-primary';
+        case 'completed': return 'bg-success';
+        case 'want-to-read': return 'bg-secondary';
+        default: return 'bg-light text-dark';
+      }
+    }
+
+    function getStatusText(status) {
+      switch(status) {
+        case 'reading': return 'Reading';
+        case 'completed': return 'Done';
+        case 'want-to-read': return 'To Read';
+        default: return status;
+      }
+    }
+
+    // 🌿 Delete Book
+    function deleteBook(id) {
+      if (confirm("Remove this book from My Books?")) {
+        firebase.firestore().collection("books").doc(id).delete()
+          .then(() => {
+            // Reload books to update the UI
+            const user = firebase.auth().currentUser;
+            if (user) loadBooks(user.uid);
+          })
+          .catch(err => console.error(err));
+      }
+    }
+
+    // Event Listeners
+    function setupEventListeners() {
+      // View toggle
+      document.getElementById('viewToggle').addEventListener('click', function() {
+        isGridView = !isGridView;
+        const viewText = this.querySelector('.view-text');
+        const icon = this.querySelector('i');
+        
+        if (isGridView) {
+          viewText.textContent = 'Grid';
+          icon.className = 'fas fa-th-large d-none d-sm-inline';
+        } else {
+          viewText.textContent = 'List';
+          icon.className = 'fas fa-list d-none d-sm-inline';
+        }
+        renderBooks();
+      });
+      
+      // Sort dropdown
+      document.querySelectorAll('.dropdown-item[data-sort]').forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          currentSort = this.getAttribute('data-sort');
+          sortBooks(currentSort);
+        });
+      });
+      
+      // Search functionality
+      document.getElementById('searchInput').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const filteredBooks = currentBooks.filter(book => 
+          book.title.toLowerCase().includes(searchTerm) || 
+          book.author.toLowerCase().includes(searchTerm)
+        );
+        renderBooks(filteredBooks);
+      });
+      
+      // Book details modal
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.view-details-btn')) {
+          const button = e.target.closest('.view-details-btn');
+          const bookId = button.getAttribute('data-book-id');
+          openBookModal(bookId);
+        }
+        
+        if (e.target.closest('.favorite-btn')) {
+          const button = e.target.closest('.favorite-btn');
+          const bookId = button.getAttribute('data-book-id');
+          toggleFavorite(bookId);
+        }
+      });
+      
+      // Star rating in modal
+      document.querySelectorAll('.rating-stars i').forEach(star => {
+        star.addEventListener('click', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          setRating(rating);
+        });
+      });
+      
+      // Progress slider
+      document.getElementById('bookProgress').addEventListener('input', function() {
+        document.getElementById('progressValue').textContent = this.value + '%';
+      });
+      
+      // Save book details
+      document.getElementById('saveBookDetails').addEventListener('click', saveBookDetails);
+      
+      // Toggle favorite from modal
+      document.getElementById('toggleFavoriteBtn').addEventListener('click', function() {
+        const bookId = this.getAttribute('data-book-id');
+        if (bookId) toggleFavorite(bookId);
+      });
+      
+      // Toggle reading status from modal
+      document.getElementById('toggleReadingStatusBtn').addEventListener('click', function() {
+        const bookId = this.getAttribute('data-book-id');
+        if (bookId) toggleReadingStatus(bookId);
+      });
+    }
+
+    // Modal functions
+    function openBookModal(bookId) {
+      const book = currentBooks.find(b => b.id === bookId);
+      if (!book) return;
+      
+      // Populate modal with book data
+      document.getElementById('modalBookTitle').textContent = book.title;
+      document.getElementById('modalBookAuthor').textContent = book.author;
+      document.getElementById('modalBookImage').src = book.image || 'https://via.placeholder.com/150';
+      
+      // Status
+      const statusBadge = document.getElementById('modalBookStatus');
+      statusBadge.textContent = getStatusText(book.status || 'want-to-read');
+      statusBadge.className = `badge ${getStatusBadgeClass(book.status || '')}`;
+      
+      // Favorite
+      const favoriteBadge = document.getElementById('modalBookFavorite');
+      const toggleFavoriteBtn = document.getElementById('toggleFavoriteBtn');
+      if (book.isFavorite) {
+        favoriteBadge.textContent = 'Favorite';
+        favoriteBadge.className = 'badge bg-danger';
+        toggleFavoriteBtn.innerHTML = '<i class="fas fa-heart"></i> <span class="favorite-text">Remove Favorite</span>';
+      } else {
+        favoriteBadge.textContent = 'Not Favorite';
+        favoriteBadge.className = 'badge bg-light text-dark';
+        toggleFavoriteBtn.innerHTML = '<i class="far fa-heart"></i> <span class="favorite-text">Add to Favorites</span>';
+      }
+      
+      // Progress
+      document.getElementById('bookProgress').value = book.progress || 0;
+      document.getElementById('progressValue').textContent = (book.progress || 0) + '%';
+      
+      // Rating
+      setRating(book.rating || 0);
+      
+      // Notes
+      document.getElementById('bookNotes').value = book.notes || '';
+      
+      // Date
+      document.getElementById('modalBookDate').textContent = book.dateAdded ? 
+        new Date(book.dateAdded).toLocaleDateString() : 'Unknown';
+      
+      // Set data attribute for saving
+      document.getElementById('toggleFavoriteBtn').setAttribute('data-book-id', bookId);
+      document.getElementById('toggleReadingStatusBtn').setAttribute('data-book-id', bookId);
+      updateReadingStatusButton(book.status);
+      
+      // Show modal
+      const modal = new bootstrap.Modal(document.getElementById('bookModal'));
+      modal.show();
+    }
+
+    function updateReadingStatusButton(status) {
+      const button = document.getElementById('toggleReadingStatusBtn');
+      switch(status) {
+        case 'reading':
+          button.innerHTML = '<i class="fas fa-check-circle"></i> <span class="status-text">Mark as Completed</span>';
+          break;
+        case 'completed':
+          button.innerHTML = '<i class="fas fa-redo"></i> <span class="status-text">Mark as Reading</span>';
+          break;
+        default:
+          button.innerHTML = '<i class="fas fa-book-open"></i> <span class="status-text">Mark as Reading</span>';
+      }
+    }
+
+    function toggleFavorite(bookId) {
+      const book = currentBooks.find(b => b.id === bookId);
+      if (!book) return;
+      
+      const newFavoriteStatus = !book.isFavorite;
+      
+      firebase.firestore().collection("books").doc(bookId).update({
+        isFavorite: newFavoriteStatus
+      })
+      .then(() => {
+        // Update local data and UI
+        book.isFavorite = newFavoriteStatus;
+        renderBooks();
+        updateStats(calculateStats(currentBooks));
+        
+        // If modal is open for this book, update it
+        if (document.getElementById('toggleFavoriteBtn').getAttribute('data-book-id') === bookId) {
+          const favoriteBadge = document.getElementById('modalBookFavorite');
+          const toggleBtn = document.getElementById('toggleFavoriteBtn');
+          
+          if (newFavoriteStatus) {
+            favoriteBadge.textContent = 'Favorite';
+            favoriteBadge.className = 'badge bg-danger';
+            toggleBtn.innerHTML = '<i class="fas fa-heart"></i> <span class="favorite-text">Remove Favorite</span>';
+          } else {
+            favoriteBadge.textContent = 'Not Favorite';
+            favoriteBadge.className = 'badge bg-light text-dark';
+            toggleBtn.innerHTML = '<i class="far fa-heart"></i> <span class="favorite-text">Add to Favorites</span>';
+          }
+        }
+      })
+      .catch(err => console.error("Error updating favorite status:", err));
+    }
+
+    function toggleReadingStatus(bookId) {
+      const book = currentBooks.find(b => b.id === bookId);
+      if (!book) return;
+      
+      let newStatus;
+      if (book.status === 'reading') {
+        newStatus = 'completed';
+      } else if (book.status === 'completed') {
+        newStatus = 'reading';
+      } else {
+        newStatus = 'reading';
+      }
+      
+      firebase.firestore().collection("books").doc(bookId).update({
+        status: newStatus
+      })
+      .then(() => {
+        // Update local data
+        book.status = newStatus;
+        
+        // Update UI
+        renderBooks();
+        updateStats(calculateStats(currentBooks));
+        
+        // Update modal
+        const statusBadge = document.getElementById('modalBookStatus');
+        statusBadge.textContent = getStatusText(newStatus);
+        statusBadge.className = `badge ${getStatusBadgeClass(newStatus)}`;
+        
+        updateReadingStatusButton(newStatus);
+      })
+      .catch(err => console.error("Error updating reading status:", err));
+    }
+
+    function setRating(rating) {
+      const stars = document.querySelectorAll('.rating-stars i');
+      stars.forEach(star => {
+        const starRating = parseInt(star.getAttribute('data-rating'));
+        if (starRating <= rating) {
+          star.classList.remove('far');
+          star.classList.add('fas', 'text-warning');
+        } else {
+          star.classList.remove('fas', 'text-warning');
+          star.classList.add('far');
+        }
+      });
+    }
+
+    function saveBookDetails() {
+      const bookId = document.getElementById('toggleFavoriteBtn').getAttribute('data-book-id');
+      if (!bookId) return;
+      
+      const progress = parseInt(document.getElementById('bookProgress').value);
+      const notes = document.getElementById('bookNotes').value;
+      
+      // Get rating from stars
+      let rating = 0;
+      document.querySelectorAll('.rating-stars i').forEach(star => {
+        if (star.classList.contains('fas')) {
+          rating = Math.max(rating, parseInt(star.getAttribute('data-rating')));
+        }
+      });
+      
+      firebase.firestore().collection("books").doc(bookId).update({
+        progress: progress,
+        rating: rating,
+        notes: notes
+      })
+      .then(() => {
+        // Update local data
+        const book = currentBooks.find(b => b.id === bookId);
+        if (book) {
+          book.progress = progress;
+          book.rating = rating;
+          book.notes = notes;
+        }
+        
+        // Update UI
+        renderBooks();
+        
+        // Close modal
+        bootstrap.Modal.getInstance(document.getElementById('bookModal')).hide();
+      })
+      .catch(err => {
+        console.error("Error updating book details:", err);
+        alert("Error updating book details");
+      });
+    }
+  </script>
+
+  <!-- Easter Egg Component -->
+  <div id="easter-egg-container"></div>
+  <script>
+    // Load easter egg functionality
+    fetch('easter-egg.html')
+        .then(response => response.text())
+        .then(html => {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            const script = tempDiv.querySelector('script');
+            if (script) {
+                const newScript = document.createElement('script');
+                newScript.textContent = script.textContent;
+                document.head.appendChild(newScript);
+            }
+        })
+        .catch(err => console.error('Failed to load easter egg:', err));
+  </script>
+  <!-- Easter Egg Script -->
+  <script src="easter-egg.js"></script>
+</body>
+</html>

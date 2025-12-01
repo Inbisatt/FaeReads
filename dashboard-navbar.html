@@ -1,0 +1,135 @@
+<nav class="dashboard-navbar">
+  <div class="nav-top">
+    <a href="search.html" class="nav-icon"><i class="fas fa-search"></i></a>
+    <div class="nav-center-text">Welcome to FaeReads🌻</div>
+    <div class="nav-right">
+      <a href="profile.html" class="nav-icon"><i class="fas fa-user"></i></a>
+      <button id="logoutBtn" class="nav-logout">Logout</button>
+    </div>
+  </div>
+
+  <div class="nav-bottom">
+    <a href="dashboard.html" class="nav-link active">Home</a>
+    <a href="mybooks.html" class="nav-link">My Books</a>
+    <a href="readinglist.html" class="nav-link">Reading List</a>
+  </div>
+</nav>
+
+<style>
+.dashboard-navbar {
+  background: #e8dddd; /* Napa - warm beige */
+  border-bottom: 1px solid #B99099; /* Roman Coffee border */
+  width: 100%;
+}
+
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  position: relative;
+  background: #B99099; /* Tamarind - dark chocolate */
+}
+
+.nav-center-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #e8dddd; /* Napa - warm beige text */
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-icon {
+  color: #e8dddd; /* Napa - warm beige */
+  text-decoration: none;
+  padding: 0.5rem;
+  transition: color 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.nav-icon:hover {
+  color: #654C52; /* Roman Coffee on hover */
+}
+
+.nav-logout {
+  background: #762E3F; /* Flint - muted gray-green */
+  color: #e8dddd; /* Napa - warm beige text */
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-logout:hover {
+  background: #654C52; /* Roman Coffee */
+  color: #e8dddd; /* Napa - warm beige text */
+}
+
+.nav-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2rem;
+  height: 50px;
+  padding: 0 1.5rem;
+  background: #e8dddd; /* Napa - warm beige */
+}
+
+.nav-link {
+  padding: 0.5rem 0;
+  color: #762E3F; /* Tamarind - dark chocolate */
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #4d0a18; /* CabSav - deep burgundy */
+}
+
+.nav-link.active {
+  color: #4d0a18; /* CabSav - deep burgundy */
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #4d0a18; /* CabSav - deep burgundy */
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  const currentPage = window.location.pathname.split('/').pop();
+  
+  navLinks.forEach(link => {
+    const linkPage = link.getAttribute('href');
+    if (linkPage === currentPage) {
+      link.classList.add('active');
+    }
+  });
+  
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    if (confirm('Are you sure you want to logout?')) {
+      console.log('Logging out...');
+      window.location.href = 'login.html';
+    }
+  });
+});
+</script>

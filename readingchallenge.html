@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Challenges | FaeReads🌻</title>
+  <link rel="icon" type="image/png" href="../images/faereads-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  
+  <style>
+    .challenge-card {
+      background: #FFF9F3;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 2px solid #762e3f;
+      box-shadow: 0 6px 20px rgba(75, 58, 47, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .challenge-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(75, 58, 47, 0.12);
+    }
+
+    .challenge-header {
+      display: flex;
+      justify-content: between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .challenge-badge {
+      background:#b99099;
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .progress-container {
+      background: #FAF7F2;
+      border-radius: 10px;
+      height: 12px;
+      margin: 15px 0;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #b99099, #654c52);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .challenge-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #704a4c;
+    }
+
+    .book-count {
+      font-weight: 600;
+      color: #4B3A2F;
+    }
+
+    .prompt-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .prompt-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #FAF7F2;
+      border-radius: 10px;
+      border-left: 4px solid #b99099;
+    }
+
+    .prompt-item.completed {
+      background: #F0F7F0;
+      border-left-color: #654c52;
+    }
+
+    .prompt-checkbox {
+      margin-right: 12px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #b99099;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prompt-checkbox.checked {
+      background: #b99099;
+      color: white;
+    }
+
+    .achievement-badge {
+      width: 60px;
+      height: 60px;
+      background:#b99099;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 15px rgba(203, 182, 138, 0.3);
+    }
+
+    .empty-challenges {
+      text-align: center;
+      padding: 60px 20px;
+      color: #654c52;
+    }
+
+    .empty-challenges img {
+      width: 120px;
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+
+    .month-indicator {
+      background: #762e3f;
+      color: #e8dddd;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    /* Mobile Optimization */
+@media (max-width: 768px) {
+    .challenge-card {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+    }
+    
+    .challenge-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .challenge-badge, .month-indicator {
+        align-self: flex-start;
+        font-size: 0.8rem;
+    }
+    
+    .prompt-item {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+    
+    .prompt-checkbox {
+        min-width: 18px;
+        height: 18px;
+        margin-right: 10px;
+    }
+    
+    /* Modal mobile optimization */
+    .modal-content {
+        margin: 20px 10px;
+        width: auto;
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
+    
+    /* Button groups stack on mobile */
+    .d-flex.gap-2 {
+        flex-direction: column;
+    }
+    
+    .d-flex.gap-2 .btn {
+        margin-bottom: 8px;
+    }
+}
+
+/* Touch-friendly improvements */
+.prompt-checkbox {
+    min-width: 20px;
+    min-height: 20px;
+}
+
+.btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Better modal for mobile */
+.book-modal .modal-content {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+</style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+  <script>
+    fetch("navbar.html")
+      .then(r => r.ok ? r.text() : Promise.reject(r.status))
+      .then(html => { document.getElementById("navbar-placeholder").innerHTML = html; })
+      .catch(err => console.error("Navbar load error:", err));
+  </script>
+
+  <main class="container mt-4 mb-5">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="text-center mb-4" style="font-family:'Playfair Display',serif; color:#4B3A2F;">Reading Challenges</h2>
+        <p class="text-center text-muted mb-5">Complete monthly reading prompts and track your progress. Every book brings you closer to your goals! 📚✨</p>
+        
+        <!-- Current Challenge -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 style="font-family:'Playfair Display',serif; color:#4B3A2F;">Current Challenge</h4>
+              <div class="month-indicator" id="currentMonth">Loading...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Challenges Container -->
+        <div id="challengesContainer">
+          <div class="text-center py-5">
+            <div class="spinner-border text-danger" role="status">
+              <span class="visually-hidden">Loading challenges...</span>
+            </div>
+            <p class="mt-3 text-muted">Loading your reading challenges...</p>
+          </div>
+        </div>
+
+        <!-- Completed Challenges Section -->
+        <div id="completedChallengesSection" style="display: none;">
+          <h4 class="mt-5 mb-4" style="font-family:'Playfair Display',serif; color:#762e3f;">Completed Challenges</h4>
+          <div id="completedChallengesContainer"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-4">
+      <a href="dashboard.html" class="btn btn-outline-danger">⬅ Back to Dashboard</a>
+    </div>
+  </main>
+
+  <!-- Firebase JS -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <!-- Main Script -->
+  <script src="../script.js"></script>
+
+  <!-- Reading Challenges Script - CLEANED & FIXED -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const challengesContainer = document.getElementById('challengesContainer');
+        const completedChallengesContainer = document.getElementById('completedChallengesContainer');
+        const completedChallengesSection = document.getElementById('completedChallengesSection');
+        const currentMonthElement = document.getElementById('currentMonth');
+
+        // Utility function
+        function showAlert(message) {
+            alert(message);
+        }
+
+        // Monthly challenges data
+        const monthlyThemes = {
+            0: { // January
+                title: 'Winter Reading Wonderland',
+                description: 'Cozy up with winter-themed reads!',
+                badge: '❄️',
+                prompts: [
+                    'A book set in winter',
+                    'A cozy mystery novel',
+                    'A story about family',
+                    'A book with a white cover',
+                    'A novel about new beginnings'
+                ]
+            },
+            1: { // February
+                title: 'Love & Literature',
+                description: 'Fall in love with these romantic reads!',
+                badge: '💖',
+                prompts: [
+                    'A romance novel',
+                    'A book about friendship',
+                    'A story with red on the cover',
+                    'A novel about relationships',
+                    'A book that makes you feel warm'
+                ]
+            },
+            2: { // March
+                title: 'Spring Reading Blossom',
+                description: 'Welcome spring with these blooming good reads!',
+                badge: '🌸',
+                prompts: [
+                    'A book with flowers on the cover',
+                    'A coming-of-age story',
+                    'A book set in a garden or nature',
+                    'A novel about new beginnings',
+                    'A book with a green cover'
+                ]
+            },
+            3: { // April
+                title: 'April Showers of Stories',
+                description: 'Cozy up with books perfect for rainy days!',
+                badge: '🌧️',
+                prompts: [
+                    'A book with rain on the cover',
+                    'A cozy mystery novel',
+                    'A story about friendship',
+                    'A book you can read in one sitting',
+                    'A novel with blue tones on the cover'
+                ]
+            },
+            4: { // May
+                title: 'May Magic & Mystery',
+                description: 'Discover enchanting tales and mysterious adventures!',
+                badge: '🔮',
+                prompts: [
+                    'A fantasy novel with magic',
+                    'A mystery or thriller',
+                    'A book with a moon on the cover',
+                    'A story involving a secret',
+                    'A novel with purple cover art'
+                ]
+            },
+            5: { // June
+                title: 'Summer Reading Adventures',
+                description: 'Embark on exciting summer journeys!',
+                badge: '☀️',
+                prompts: [
+                    'A book about travel',
+                    'A summer romance',
+                    'A story set by the beach',
+                    'An adventure novel',
+                    'A book with a yellow cover'
+                ]
+            },
+            6: { // July
+                title: 'Midyear Marvels',
+                description: 'Discover amazing mid-year reads!',
+                badge: '✨',
+                prompts: [
+                    'A book with a star on the cover',
+                    'A summer adventure story',
+                    'A novel about self-discovery',
+                    'A book with blue cover art',
+                    'A story set during summer'
+                ]
+            },
+            7: { // August
+                title: 'August Adventures',
+                description: 'Go on literary adventures before summer ends!',
+                badge: '🏕️',
+                prompts: [
+                    'An adventure novel',
+                    'A book about exploration',
+                    'A story set in nature',
+                    'A novel with an orange cover',
+                    'A book about journeys'
+                ]
+            },
+            8: { // September
+                title: 'Fall into Reading',
+                description: 'Embrace the cozy reading season!',
+                badge: '🍂',
+                prompts: [
+                    'A book set in autumn',
+                    'A cozy mystery',
+                    'A story about change',
+                    'A novel with brown cover art',
+                    'A book about new beginnings'
+                ]
+            },
+            9: { // October
+                title: 'Spooky Season Reads',
+                description: 'Get ready for Halloween with these thrilling tales!',
+                badge: '🎃',
+                prompts: [
+                    'A mystery or thriller',
+                    'A book with a black cover',
+                    'A spooky story',
+                    'A novel about secrets',
+                    'A book with supernatural elements'
+                ]
+            },
+            10: { // November
+                title: 'Thankful for Books',
+                description: 'Celebrate gratitude with wonderful stories!',
+                badge: '🦃',
+                prompts: [
+                    'A book about family',
+                    'A story of gratitude',
+                    'A novel with warm tones',
+                    'A book about traditions',
+                    'A story that makes you thankful'
+                ]
+            },
+            11: { // December
+                title: 'Cozy Winter Reads',
+                description: 'Stay warm with these wintery books!',
+                badge: '⛄',
+                prompts: [
+                    'A holiday-themed book',
+                    'A cozy winter story',
+                    'A book about giving',
+                    'A novel with a red cover',
+                    'A story that warms your heart'
+                ]
+            }
+        };
+
+        // Generate challenges dynamically for current year
+        function generateMonthlyChallenges() {
+            const monthlyChallenges = {};
+            const currentYear = new Date().getFullYear();
+            const monthNames = ["January", "February", "March", "April", "May", "June", 
+                               "July", "August", "September", "October", "November", "December"];
+
+            // Generate challenges for current year and next year
+            for (let year = currentYear; year <= currentYear + 1; year++) {
+                for (let month = 0; month < 12; month++) {
+                    const theme = monthlyThemes[month];
+                    const monthKey = `${monthNames[month].toLowerCase()}-${year}`;
+                    
+                    monthlyChallenges[monthKey] = {
+                        title: theme.title,
+                        description: theme.description,
+                        prompts: [...theme.prompts],
+                        goal: 3,
+                        badge: theme.badge,
+                        month: `${monthNames[month]} ${year}`
+                    };
+                }
+            }
+            return monthlyChallenges;
+        }
+
+        const monthlyChallenges = generateMonthlyChallenges();
+
+        // Date logic
+        const currentDate = new Date();
+        const monthNames = ["January", "February", "March", "April", "May", "June", 
+                           "July", "August", "September", "October", "November", "December"];
+        
+        const currentMonthNum = currentDate.getMonth();
+        const currentYear = currentDate.getFullYear();
+        const currentMonthKey = `${monthNames[currentMonthNum].toLowerCase()}-${currentYear}`;
+        
+        currentMonthElement.textContent = `${monthNames[currentMonthNum]} ${currentYear}`;
+
+        // Load challenges
+        async function loadReadingChallenges() {
+            const user = auth.currentUser;
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            try {
+                const userProgress = await getUserChallengeProgress(user.uid);
+                renderChallenges(monthlyChallenges, userProgress, user.uid);
+            } catch (error) {
+                console.error('Error loading challenges:', error);
+                renderChallenges(monthlyChallenges, {}, user.uid);
+            }
+        }
+
+        // Get user progress from Firebase
+        async function getUserChallengeProgress(userId) {
+            try {
+                const challengeDoc = await db.collection('readingChallenges').doc(userId).get();
+                if (challengeDoc.exists) {
+                    return challengeDoc.data().userProgress || {};
+                } else {
+                    await initializeUserChallenges(userId);
+                    return {};
+                }
+            } catch (error) {
+                console.error('Error getting challenge progress:', error);
+                return {};
+            }
+        }
+
+        // Initialize user challenges in Firebase
+        async function initializeUserChallenges(userId) {
+            try {
+                const challengeData = {
+                    userId: userId,
+                    userProgress: {},
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+                await db.collection('readingChallenges').doc(userId).set(challengeData);
+            } catch (error) {
+                console.error('Error initializing challenges:', error);
+            }
+        }
+
+        // Update progress in Firebase
+        async function updateChallengeProgress(userId, monthKey, promptIndex, completed, bookId = null) {
+            try {
+                const challengeDoc = await db.collection('readingChallenges').doc(userId).get();
+                let userProgress = {};
+                
+                if (challengeDoc.exists) {
+                    userProgress = challengeDoc.data().userProgress || {};
+                }
+                
+                if (!userProgress[monthKey]) {
+                    userProgress[monthKey] = {
+                        prompts: [false, false, false, false, false],
+                        completedBooks: {}
+                    };
+                }
+                
+                userProgress[monthKey].prompts[promptIndex] = completed;
+                
+                if (bookId && completed) {
+                    userProgress[monthKey].completedBooks[promptIndex] = bookId;
+                } else if (!completed) {
+                    delete userProgress[monthKey].completedBooks[promptIndex];
+                }
+                
+                await db.collection('readingChallenges').doc(userId).set({
+                    userProgress: userProgress,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                
+                return true;
+            } catch (error) {
+                console.error('Error updating progress:', error);
+                return false;
+            }
+        }
+
+        // Get user's books for validation
+        async function getUserBooks(userId) {
+            try {
+                const snapshot = await db.collection('books')
+                    .where('userId', '==', userId)
+                    .where('listType', '==', 'mybooks')
+                    .get();
+                
+                return snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+            } catch (error) {
+                console.error('Error getting user books:', error);
+                return [];
+            }
+        }
+
+        // Create book selection modal
+        function createBookSelectionModal(prompt, promptIndex, monthKey, user) {
+            const modal = document.createElement('div');
+            modal.classList.add('book-modal');
+            modal.innerHTML = `
+                <div class="modal-overlay"></div>
+                <div class="modal-content" style="max-width:500px;">
+                    <div class="modal-header" style="border-bottom:1px solid #E6D5C3;">
+                        <h4>Complete Reading Prompt</h4>
+                        <button class="btn-close close-modal">×</button>
+                    </div>
+                    
+                    <div class="modal-body">
+                        <p class="mb-3"><strong>"${prompt}"</strong></p>
+                        
+                        <div class="mb-4">
+                            <label class="form-label"><strong>Select a book from your collection:</strong></label>
+                            <select id="bookSelection" class="form-select" style="border-radius:10px; border:1px solid #E6D5C3;">
+                                <option value="">-- Choose a book from My Books --</option>
+                            </select>
+                            <small class="text-muted">Only books from your "My Books" collection are shown</small>
+                        </div>
+                        
+                        <div class="d-flex gap-2 mb-3">
+                            <button id="findBooksBtn" class="btn btn-outline-danger flex-fill">
+                                🔍 Find Books for This Prompt
+                            </button>
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <button id="markWithoutBook" class="btn btn-outline-secondary flex-fill">
+                                ✅ Mark Without Book
+                            </button>
+                            <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            setupBookSelectionModal(modal, prompt, promptIndex, monthKey, user);
+            return modal;
+        }
+
+        // Setup book selection modal
+        async function setupBookSelectionModal(modal, prompt, promptIndex, monthKey, user) {
+            const bookSelection = modal.querySelector('#bookSelection');
+            const findBooksBtn = modal.querySelector('#findBooksBtn');
+            const markWithoutBook = modal.querySelector('#markWithoutBook');
+            const cancelBtn = modal.querySelector('#cancelBtn');
+            const closeBtn = modal.querySelector('.close-modal');
+            const overlay = modal.querySelector('.modal-overlay');
+            
+            const userBooks = await getUserBooks(user.uid);
+            
+            if (userBooks.length === 0) {
+                bookSelection.innerHTML = '<option value="">No books in your collection yet</option>';
+                bookSelection.disabled = true;
+            } else {
+                userBooks.forEach(book => {
+                    const option = document.createElement('option');
+                    option.value = book.id;
+                    option.textContent = `${book.title} by ${book.author}`;
+                    bookSelection.appendChild(option);
+                });
+            }
+            
+            findBooksBtn.addEventListener('click', () => {
+                const searchQuery = encodeURIComponent(prompt);
+                window.location.href = `search.html?q=${searchQuery}`;
+                modal.remove();
+            });
+            
+            bookSelection.addEventListener('change', async () => {
+                if (bookSelection.value) {
+                    const success = await updateChallengeProgress(
+                        user.uid, 
+                        monthKey, 
+                        promptIndex, 
+                        true, 
+                        bookSelection.value
+                    );
+                    
+                    if (success) {
+                        showAlert('📚 Prompt completed with book!');
+                        modal.remove();
+                        loadReadingChallenges();
+                    }
+                }
+            });
+            
+            markWithoutBook.addEventListener('click', async () => {
+                const success = await updateChallengeProgress(
+                    user.uid, 
+                    monthKey, 
+                    promptIndex, 
+                    true
+                );
+                
+                if (success) {
+                    showAlert('✅ Prompt marked as completed!');
+                    modal.remove();
+                    loadReadingChallenges();
+                }
+            });
+            
+            const closeModal = () => modal.remove();
+            cancelBtn.addEventListener('click', closeModal);
+            closeBtn.addEventListener('click', closeModal);
+            overlay.addEventListener('click', closeModal);
+        }
+
+        // Render challenges
+        function renderChallenges(challenges, userProgress, userId) {
+            challengesContainer.innerHTML = '';
+
+            let hasCompletedChallenges = false;
+            const completedChallenges = [];
+
+            // CURRENT MONTH - Full display
+            const currentChallenge = challenges[currentMonthKey];
+            
+            if (currentChallenge) {
+                const progress = userProgress[currentMonthKey] || { 
+                    prompts: [false, false, false, false, false], 
+                    completedBooks: {} 
+                };
+                
+                const completedCount = progress.prompts.filter(Boolean).length;
+                const isCompleted = completedCount >= currentChallenge.goal;
+
+                const challengeCard = document.createElement('div');
+                challengeCard.className = 'challenge-card';
+                challengeCard.innerHTML = `
+                    <div class="challenge-header">
+                        <h5 style="font-family:'Playfair Display',serif; color:#4B3A2F; margin:0;">${currentChallenge.title}</h5>
+                        <div class="challenge-badge">${currentChallenge.month}</div>
+                    </div>
+                    
+                    <p class="text-muted">${currentChallenge.description}</p>
+                    
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${Math.min((completedCount / currentChallenge.goal) * 100, 100)}%"></div>
+                    </div>
+                    
+                    <div class="challenge-stats">
+                        <span>Progress: <span class="book-count">${completedCount}/${currentChallenge.goal}</span> prompts</span>
+                        <span>${isCompleted ? '🎉 Completed!' : `${currentChallenge.goal - completedCount} to go`}</span>
+                    </div>
+
+                    <h6 class="mt-4 mb-3" style="color:#704a4c;">Reading Prompts:</h6>
+                    <ul class="prompt-list">
+                        ${currentChallenge.prompts.map((prompt, index) => {
+                            const isCompleted = progress.prompts[index];
+                            const hasBook = progress.completedBooks && progress.completedBooks[index];
+                            
+                            return `
+                                <li class="prompt-item ${isCompleted ? 'completed' : ''}">
+                                    <div class="prompt-checkbox ${isCompleted ? 'checked' : ''}" 
+                                         data-prompt-index="${index}"
+                                         data-month-key="${currentMonthKey}"
+                                         style="cursor: pointer;">
+                                        ${isCompleted ? '✓' : ''}
+                                    </div>
+                                    <span>${prompt}</span>
+                                    ${hasBook ? '<small class="text-success ms-2">📚</small>' : ''}
+                                </li>
+                            `;
+                        }).join('')}
+                    </ul>
+
+                    ${isCompleted ? `
+                        <div class="text-center mt-4">
+                            <div class="achievement-badge">${currentChallenge.badge}</div>
+                            <p class="text-success" style="font-weight:600;">Challenge Completed! 🎊</p>
+                            <small class="text-muted">You've earned the ${currentChallenge.title} badge!</small>
+                        </div>
+                    ` : ''}
+                `;
+
+                // Add click handlers for current month
+                challengeCard.querySelectorAll('.prompt-checkbox').forEach(checkbox => {
+                    checkbox.addEventListener('click', function() {
+                        const promptIndex = parseInt(this.dataset.promptIndex);
+                        const monthKey = this.dataset.monthKey;
+                        const currentlyCompleted = this.classList.contains('checked');
+                        const user = auth.currentUser;
+                        
+                        if (currentlyCompleted) {
+                            updateChallengeProgress(user.uid, monthKey, promptIndex, false)
+                                .then(success => {
+                                    if (success) {
+                                        showAlert('Prompt unchecked.');
+                                        loadReadingChallenges();
+                                    }
+                                });
+                        } else {
+                            createBookSelectionModal(
+                                challenges[monthKey].prompts[promptIndex],
+                                promptIndex,
+                                monthKey,
+                                user
+                            );
+                        }
+                    });
+                });
+
+                challengesContainer.appendChild(challengeCard);
+
+                if (isCompleted) {
+                    completedChallenges.push({
+                        month: currentChallenge.month,
+                        challenge: currentChallenge,
+                        completedCount: completedCount
+                    });
+                    hasCompletedChallenges = true;
+                }
+            }
+
+            // UPCOMING MONTHS - Show next 3 months in chronological order
+            const upcomingChallenges = Object.entries(challenges)
+                .filter(([key]) => key !== currentMonthKey)
+                .sort(([keyA], [keyB]) => {
+                    const [monthA, yearA] = keyA.split('-');
+                    const [monthB, yearB] = keyB.split('-');
+                    
+                    const monthIndexA = monthNames.findIndex(m => m.toLowerCase() === monthA);
+                    const monthIndexB = monthNames.findIndex(m => m.toLowerCase() === monthB);
+                    
+                    const dateA = new Date(parseInt(yearA), monthIndexA);
+                    const dateB = new Date(parseInt(yearB), monthIndexB);
+                    
+                    return dateA - dateB;
+                })
+                .slice(0, 3);
+
+            if (upcomingChallenges.length > 0) {
+                const upcomingSection = document.createElement('div');
+                upcomingSection.className = 'mt-5';
+                upcomingSection.innerHTML = `
+                    <h4 style="font-family:'Playfair Display',serif; color:#4B3A2F;">Upcoming Challenges</h4>
+                    <p class="text-muted">Future reading adventures waiting for you!</p>
+                    <div class="row">
+                        ${upcomingChallenges.map(([key, challenge]) => `
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="challenge-card" style="opacity:0.7; pointer-events: none; text-align: center; padding: 20px;">
+                                    <div style="font-size: 2.5rem; margin-bottom: 15px;">${challenge.badge}</div>
+                                    <h6 style="font-family:'Playfair Display',serif; color:#4B3A2F; margin-bottom: 10px;">${challenge.title}</h6>
+                                    <div class="challenge-badge" style="background:#A6B49C; display: inline-block; margin-bottom: 10px;">${challenge.month}</div>
+                                    <p class="text-muted small" style="margin-bottom: 10px;">${challenge.description}</p>
+                                    <small class="text-muted" style="font-style: italic;">Coming soon</small>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                challengesContainer.appendChild(upcomingSection);
+            }
+
+            // COMPLETED CHALLENGES
+            if (hasCompletedChallenges && completedChallengesSection && completedChallengesContainer) {
+                completedChallengesSection.style.display = 'block';
+                completedChallengesContainer.innerHTML = completedChallenges.map(({ month, challenge, completedCount }) => `
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="challenge-card" style="opacity:0.9;">
+                            <div class="challenge-header">
+                                <h6 style="font-family:'Playfair Display',serif; color:#4B3A2F; margin:0;">${challenge.title}</h6>
+                                <div class="challenge-badge" style="background:#7b6a5e;">${month}</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="achievement-badge" style="background:linear-gradient(135deg, #7b6a5e, #4B3A2F);">${challenge.badge}</div>
+                                <p class="text-success" style="font-weight:600;">Completed with ${completedCount}/${challenge.goal} prompts! 🎉</p>
+                                <small class="text-muted">"${challenge.description}"</small>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else if (completedChallengesSection) {
+                completedChallengesSection.style.display = 'none';
+            }
+        }
+
+        // Initialize
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                loadReadingChallenges();
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+    });
+  </script>
+  <!-- Easter Egg Component -->
+<div id="easter-egg-container"></div>
+<script>
+    // Load easter egg functionality
+    fetch('easter-egg.html')
+        .then(response => response.text())
+        .then(html => {
+            // Create a temporary container to parse the HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            
+            // Extract and execute the script
+            const script = tempDiv.querySelector('script');
+            if (script) {
+                const newScript = document.createElement('script');
+                newScript.textContent = script.textContent;
+                document.head.appendChild(newScript);
+            }
+        })
+        .catch(err => console.error('Failed to load easter egg:', err));
+</script>
+<!-- Easter Egg Script -->
+<script src="easter-egg.js"></script>
+</body>
+</html> 

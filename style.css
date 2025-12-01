@@ -1,0 +1,502 @@
+/*  FaeReads — Autumn Earthy Theme  */
+
+/* ------------------- FONTS ------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ------------------- BASE ------------------- */
+body {
+  background:
+      url('../images/faereaeds-bg.jpeg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+    
+  font-family: 'Poppins', sans-serif;
+  color: #762E3F; /* Tamarind - dark chocolate text */
+  margin: 0;
+  padding: 0;
+}
+
+/* ------------------- HEADINGS ------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  color: #762E3F; /* Tamarind - dark chocolate */
+  font-weight: 600;
+}
+
+h2.text-danger {
+  color: #704a4c !important; /* Roman Coffee instead of red */
+}
+
+/* ------------------- NAVBAR ------------------- */
+.navbar {
+  background-color: #B99099 !important; /* Tamarind - dark chocolate */
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: #E8DDDD !important; /* Napa - warm beige */
+}
+
+.navbar .btn-outline-light {
+  color: #E8DDDD;
+  border-color: #E8DDDD;
+}
+
+.navbar .btn-outline-light:hover {
+  background-color: #762E3F; /* Roman Coffee hover */
+  color: #E8DDDD;
+  border-color: #762E3F;
+}
+
+/* ------------------- BUTTONS ------------------- */
+.btn-danger {
+  background-color: #704a4c; /* Roman Coffee */
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #762E3F; /* Flint */
+}
+
+.btn-outline-danger {
+  color: #B99099; /* Roman Coffee */
+  border-color: #E8DDDD;
+}
+
+.btn-outline-danger:hover {
+  background-color: #B99099; /* Roman Coffee */
+  color: #E8DDDD; /* Napa - warm beige */
+}
+
+/* ------------------- CARDS ------------------- */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #6f6f61; /* Flint border */
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(52, 21, 21, 0.08);
+}
+
+.card-title {
+  color: #341515; /* Tamarind - dark chocolate */
+  font-weight: 600;
+}
+
+.card-text {
+  color: #795d4c; /* Roman Coffee */
+}
+
+/* ------------------- LINKS ------------------- */
+a {
+  color: #795d4c; /* Roman Coffee */
+  text-decoration: none;
+}
+
+a:hover {
+  color: #762E3F; /* CabSav - deep burgundy */
+}
+
+/* ------------------- FOOTER ------------------- */
+footer {
+  background-color: #B99099; /* Tamarind - dark chocolate */
+  color: #E8DDDD; /* Napa - warm beige */
+  text-align: center;
+  padding: 10px 0;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* ------------------- ANIMATIONS ------------------- */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 🌸 Force Search Button to match theme */
+.btn-danger {
+  background-color: #B99099 !important; /* Roman Coffee */
+  border: none !important;
+  color: #E8DDDD !important; /* Napa - warm beige */
+}
+
+.btn-danger:hover {
+  background-color: #654c52 !important; /* Flint on hover */
+  color: #b99099 !important;
+}
+
+/* 🌸 Replace Bootstrap red with your autumn tone */
+.text-danger {
+  color: #762E3F !important; /* Roman Coffee instead of red */
+}
+
+/* 🌸 FINAL override for all autumn buttons */
+.btn-danger,
+.btn-danger:focus,
+.btn-danger:active,
+.btn-danger:visited {
+  background-color: #762E3F !important;   /* Roman Coffee */
+  border-color: #762E3F !important;
+  color: #E8DDDD !important; /* Napa - warm beige */
+  box-shadow: none !important;
+}
+
+.btn-danger:hover {
+  background-color: #b99099 !important;   /* Flint hover */
+  border-color: #b99099 !important;
+  color: #654c52 !important;
+}
+
+.btn-outline-danger,
+.btn-outline-danger:focus,
+.btn-outline-danger:active,
+.btn-outline-danger:visited {
+  border-color: #762E3F !important;
+  color: #762E3F!important;
+  box-shadow: none !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: #b99099 !important;
+  color: #E8DDDD !important; /* Napa - warm beige */
+}
+
+/* ===== FORCE HERO BUTTON CONSISTENCY ===== */
+.hero .btn {
+  min-width: 180px;
+  padding: 14px 20px;
+  font-size: 1.05rem;
+  border-radius: 10px;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  background-color: transparent !important;
+  color: #762E3F !important; /* CabSav - deep burgundy */
+  border-color: #762E3F !important; /* CabSav - deep burgundy */
+  box-shadow: none !important;
+}
+
+/* Filled primary (My Books) */
+.hero .btn.btn-danger {
+  background-color: #762E3F !important; /* CabSav - deep burgundy */
+  color: #704a4c !important; /* Napa - warm beige */
+  border-color: #762E3F !important;
+}
+
+/* Outlined buttons (Reading List / Search / Logout) */
+.hero .btn.btn-outline-danger,
+.hero .btn.btn-outline-secondary {
+  background-color: transparent !important;
+  color: #762E3F !important; /* CabSav - deep burgundy */
+  border-color: #762E3F !important;
+}
+
+/* Hover: all hero buttons show the filled burgundy look */
+.hero .btn:hover,
+.hero .btn:focus {
+  background-color: #b99099 !important; /* CabSav - deep burgundy */
+  color: #E8DDDD !important; /* Napa - warm beige */
+  border-color: #762E3F !important;
+}
+
+/* If anything else is stubborn, target the exact href (extra specificity) */
+.hero a[href="mybooks.html"] { 
+  background-color: #762E3F !important; /* CabSav - deep burgundy */
+  color: #704a4c !important; /* Napa - warm beige */
+  border-color: #762E3F !important;
+}
+
+.hero a[href="readinglist.html"], 
+.hero a[href="search.html"], 
+.hero button#logoutBtn {
+  background-color: transparent !important;
+  color: #762E3F !important; /* CabSav - deep burgundy */
+  border-color: #762E3F !important;
+}
+
+/* Rating Stars Styles */
+.rating-stars {
+  display: inline-block;
+}
+
+.star {
+  font-size: 16px;
+  cursor: pointer;
+  color: #6f6f61; /* Flint for empty stars */
+  transition: color 0.2s ease;
+  margin: 0 1px;
+}
+
+.star.filled {
+  color: #b99099; /* Roman Coffee for filled stars */
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+/* Review Items */
+.review-item {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #704A4C; /* Flint border */
+}
+
+.review-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Review Modal Enhancements */
+#interactiveStars .star {
+  font-size: 24px;
+  margin: 0 2px;
+}
+
+#ratingText {
+  font-weight: 500;
+  color: #341515 !important; /* Tamarind - dark chocolate */
+}
+
+/* Amazon Button */
+.btn-warning {
+  background-color: #FF9900 !important;
+  border-color: #FF9900 !important;
+  color: #000 !important;
+  font-size: 0.75rem !important;
+}
+
+.btn-warning:hover {
+  background-color: #e68a00 !important;
+  border-color: #e68a00 !important;
+  transform: scale(1.05);
+  color: #000 !important;
+}
+
+/* Additional consistent styles */
+.border-color-theme {
+  border-color: #b99099 !important; /* Flint */
+}
+
+.bg-theme-light {
+  background-color: #e8dddd !important; /* Light version of Napa */
+}
+
+.text-theme-dark {
+  color: #341515 !important; /* Tamarind - dark chocolate */
+}
+
+.text-theme-medium {
+  color: #704A4C !important; /* Roman Coffee */
+}
+
+.text-theme-light {
+  color: #b99099 !important; /* Flint */
+}
+
+/* Footer links */
+footer a {
+  color: #e8dddd !important; /* Napa - warm beige */
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #704A4C !important; /* Roman Coffee */
+  text-decoration: underline;
+}
+/* ==================== EASTER EGG STYLES ==================== */
+
+/* Easter Egg Button */
+.easter-egg {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #762E3F, #B99099);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(118, 46, 63, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.easter-egg:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 8px 25px rgba(118, 46, 63, 0.5);
+}
+
+/* Alert Animations */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.custom-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 300px;
+    max-width: 400px;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    animation: slideInRight 0.5s ease-out;
+    background: linear-gradient(135deg, #FFFFFF, #E8DDDD) !important;
+    border-left: 4px solid #762E3F !important;
+}
+
+.alert-info { 
+    border-left-color: #B99099 !important; 
+}
+
+.alert-success { 
+    border-left-color: #8A9B6E !important; 
+}
+
+.alert-warning { 
+    border-left-color: #A67C52 !important; 
+}
+
+.alert-primary { 
+    border-left-color: #704A4C !important; 
+}
+
+/* Responsive Easter Egg */
+@media (max-width: 768px) {
+    .easter-egg {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .custom-alert {
+        min-width: 280px;
+        max-width: 320px;
+        right: 10px;
+        left: 10px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .easter-egg {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .custom-alert {
+        min-width: 250px;
+        max-width: 280px;
+        font-size: 0.9rem;
+    }
+}
+/* ==================== FINAL LUXURY BUTTON POLISH ==================== */
+
+:root {
+    --btn-main: #762E3F;   /* deep wine */
+    --btn-light: #B99099; /* dusty rose */
+    --btn-text-light: #E8DDDD; /* warm beige */
+    --btn-text-dark: #654C52; /* deep mauve-brown */
+}
+
+.btn,
+button,
+input[type="submit"] {
+    border-radius: 12px !important;
+    padding: 10px 18px !important;
+    font-weight: 500 !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 3px 10px rgba(118,46,63,0.15) !important;
+}
+
+/* ------------------- FILLED BUTTONS ------------------- */
+.btn-danger,
+.btn-primary,
+.btn-theme {
+    background-color: var(--btn-main) !important;
+    border-color: var(--btn-main) !important;
+    color: var(--btn-text-light) !important;
+}
+
+.btn-danger:hover,
+.btn-primary:hover,
+.btn-theme:hover {
+    background-color: var(--btn-light) !important;
+    border-color: var(--btn-light) !important;
+    color: var(--btn-text-dark) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+}
+
+/* ------------------- OUTLINE BUTTONS ------------------- */
+.btn-outline-danger,
+.btn-outline-theme {
+    background: transparent !important;
+    color: var(--btn-main) !important;
+    border: 2px solid var(--btn-main) !important;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-theme:hover {
+    background: var(--btn-main) !important;
+    color: var(--btn-text-light) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+}
+
+/* ------------------- HERO BUTTONS POLISH ------------------- */
+.hero .btn {
+    font-size: 1.1rem !important;
+    padding: 12px 22px !important;
+    border-radius: 12px !important;
+}
+
+/* Filled hero */
+.hero .btn-danger {
+    background-color: var(--btn-main) !important;
+    border-color: var(--btn-main) !important;
+    color: var(--btn-text-light) !important;
+}
+
+/* Outlined hero */
+.hero .btn-outline-danger {
+    background: transparent !important;
+    border: 2px solid var(--btn-main) !important;
+    color: var(--btn-main) !important;
+}
+
+.hero .btn:hover {
+    background-color: var(--btn-light) !important;
+    border-color: var(--btn-light) !important;
+    color: var(--btn-text-dark) !important;
+    transform: translateY(-3px) scale(1.03) !important;
+}
+
+/* ------------------- DISABLED BUTTON ------------------- */
+.btn:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}

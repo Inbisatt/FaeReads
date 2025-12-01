@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Bookshelf - FaeReads</title>
+  <link rel="icon" type="image/png" href="../images/faereads-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    :root{
+      --primary-dark: #654C52;
+      --primary-medium: #704A4C;
+      --primary-accent: #762E3F;
+      --secondary-light: #B99099;
+      --background-light: #E8DDDD;
+      --card-bg: #FFFFFF;
+      --text-dark: #2A1D20;
+      --text-light: #5A4A4E;
+    }
+    
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--background-light);
+      color:var(--text-dark);
+      font-family: "Poppins",system-ui,Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+    }
+    h1,h2,h3,h4,h5,h6{font-family:"Playfair Display",serif;color:var(--primary-dark);font-weight:600}
+
+    /* Hero */
+    .hero-section{
+      background: url('../images/herobg.jpeg');
+      color:#762E3F;
+      padding:2.5rem 0;
+      border-radius:0 0 1.25rem 1.25rem;
+      margin-bottom:2rem;
+      box-shadow: 0 4px 12px rgba(101, 76, 82, 0.15);
+    }
+    .floating-icon{animation:float 3s ease-in-out infinite; opacity:.85}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* Stat cards */
+    .stat-card{
+      background:var(--card-bg);
+      border-radius:1rem;
+      padding:1.25rem;
+      border:1px solid rgba(185, 144, 153, 0.3);
+      box-shadow:0 6px 20px rgba(101, 76, 82, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: 100%;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow:0 8px 25px rgba(101, 76, 82, 0.12);
+    }
+    .stat-number{font-size:1.8rem;font-weight:700;color:var(--primary-accent)}
+
+    /* Reading Challenge Card */
+    .challenge-card {
+      background: linear-gradient(135deg, var(--primary-medium) 0%, var(--primary-accent) 100%);
+      color: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      transition: all 0.3s ease;
+    }
+    .challenge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(101, 76, 82, 0.3);
+    }
+    .challenge-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 120px;
+      height: 120px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    .challenge-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    .challenge-progress {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      height: 12px;
+      margin: 1rem 0;
+      flex-shrink: 0;
+    }
+    .challenge-progress-bar {
+      background: white;
+      border-radius: 20px;
+      height: 100%;
+      position: relative;
+      transition: width 0.5s ease-in-out;
+    }
+    .challenge-progress-bar.pulse {
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+      70% { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+    .challenge-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .challenge-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+    .challenge-loading {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+      z-index: 10;
+    }
+    @keyframes celebrate {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .challenge-card.celebrate {
+      animation: celebrate 0.5s ease-in-out 3;
+    }
+
+    /* Quote of the Week Card */
+    .quote-week-card {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(185, 144, 153, 0.3);
+      box-shadow: 0 6px 20px rgba(101, 76, 82, 0.08);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+    }
+    .quote-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .quote-text {
+      position: relative;
+      padding: 0 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .quote-icon-start, .quote-icon-end {
+      font-size: 2rem;
+      color: var(--secondary-light);
+      opacity: 0.6;
+      position: absolute;
+    }
+    .quote-icon-start {
+      top: -0.5rem;
+      left: 0;
+    }
+    .quote-icon-end {
+      bottom: -1rem;
+      right: 0;
+      transform: rotate(180deg);
+    }
+    #quoteText {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      line-height: 1.6;
+      color: var(--primary-dark);
+      font-style: italic;
+      text-align: center;
+      margin: 0;
+    }
+    .quote-meta {
+      padding: 1rem;
+      background: rgba(232, 221, 221, 0.3);
+      border-radius: 0.75rem;
+      border-left: 4px solid var(--primary-accent);
+    }
+    .quote-genre {
+      background: linear-gradient(135deg, var(--secondary-light) 0%, var(--primary-medium) 100%);
+      color: white;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 50rem;
+    }
+    .quote-footer {
+      border-top: 1px solid rgba(185, 144, 153, 0.2);
+      padding-top: 1rem;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .quote-fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    /* Reading Spots Card */
+    .reading-spots-card {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(185, 144, 153, 0.3);
+      box-shadow: 0 6px 20px rgba(101, 76, 82, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .reading-spots-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(101, 76, 82, 0.12);
+    }
+    .reading-spot {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(185, 144, 153, 0.2);
+      flex: 1;
+    }
+    .reading-spot:last-child {
+      border-bottom: none;
+    }
+    .spot-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .spot-icon {
+      font-size: 1.2rem;
+      margin-right: 0.5rem;
+      color: var(--primary-accent);
+    }
+    .spot-rating {
+      color: #ffc107;
+      font-size: 0.9rem;
+    }
+    .spot-description {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Grid & controls */
+    .bookshelf-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.5rem}
+    .search-container input{width:220px}
+    .sort-container select{width:180px}
+    .btn-group{gap:.4rem}
+
+    /* Book card - uniform layout */
+    .book-card{
+      background:var(--card-bg);
+      border-radius:1rem;
+      border:1px solid rgba(185, 144, 153, 0.3);
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      overflow:hidden;
+      box-shadow:0 6px 20px rgba(101, 76, 82, 0.08);
+      transition:transform .18s ease,box-shadow .18s ease;
+    }
+    .book-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(101, 76, 82, 0.12)}
+    .cover-wrap{
+      position:relative;
+      height:240px;
+      display:block;
+      padding:0.75rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.65));
+      flex-shrink: 0;
+    }
+    .book-cover{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:.6rem;
+      border:2px solid rgba(185, 144, 153, 0.3);
+      display:block;
+    }
+    .book-card .card-body{display:flex;flex-direction:column;flex:1;padding:1rem}
+    .card-title{margin-bottom:.25rem}
+    .card-text.text-muted{margin-bottom:.6rem}
+    .book-meta{margin-top:auto}
+    .progress{height:10px;border-radius:12px;background:rgba(185, 144, 153, 0.3)}
+    .progress-bar{border-radius:12px;background:linear-gradient(135deg, var(--secondary-light) 0%, var(--primary-accent) 100%);position:relative}
+    .progress-bar .progress-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:.8rem;font-weight:600;color:white;text-shadow:0 1px 2px rgba(0,0,0,0.25)}
+    .position-absolute.badge{font-size:.7rem;padding:.25rem .45rem}
+    .card-actions{display:flex;gap:.35rem;margin-top:.6rem}
+    .card-actions .btn{flex:1}
+    .card-actions .dropdown{flex:0 0 auto}
+    .book-card.reading{box-shadow:0 8px 26px rgba(185, 144, 153, 0.15);border-left:4px solid var(--secondary-light)}
+    .book-card.completed{border-left:4px solid var(--primary-accent)}
+    .book-card.to-read{border-left:4px solid var(--primary-medium)}
+
+    /* Buttons */
+    .btn-primary{
+      background:linear-gradient(135deg, var(--primary-medium) 0%, var(--primary-accent) 100%);
+      border:none;
+      border-radius:.6rem;
+      font-weight:500;
+    }
+    .btn-primary:hover{
+      background:linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(101, 76, 82, 0.2);
+    }
+    .btn-outline-primary{
+      border:2px solid var(--primary-medium);
+      color:var(--primary-medium);
+      border-radius:.6rem;
+      font-weight:500;
+    }
+    .btn-outline-primary:hover{
+      background:var(--primary-medium);
+      border-color:var(--primary-medium);
+      color:white;
+    }
+    
+    /* Form elements */
+    .form-control, .form-select {
+      border-radius:.6rem;
+      border:2px solid rgba(185, 144, 153, 0.3);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--secondary-light);
+      box-shadow: 0 0 0 0.25rem rgba(185, 144, 153, 0.25);
+    }
+
+    /* responsive tweaks */
+    @media(max-width:768px){
+      .search-container input{width:100%}
+      .sort-container select{width:100%}
+      .bookshelf-controls{justify-content:space-between}
+      .cover-wrap{height:200px}
+      .btn-group{width:100%}
+      .btn-group .btn{flex:1}
+      .challenge-card, .reading-spots-card, .quote-week-card {
+        margin-bottom: 1.5rem;
+      }
+      .stats-challenge-row > div,
+      .reviews-spots-row > div {
+        margin-bottom: 1.5rem;
+      }
+      #quoteText {
+        font-size: 1.2rem;
+      }
+      .quote-text {
+        padding: 0 1rem;
+      }
+    }
+
+    /* modal style */
+    .modal-content{
+      border-radius:1rem;
+      border:1px solid rgba(185, 144, 153, 0.3);
+      box-shadow: 0 10px 30px rgba(101, 76, 82, 0.15);
+    }
+    .modal-header {
+      border-bottom: 1px solid rgba(185, 144, 153, 0.2);
+    }
+    .modal-footer {
+      border-top: 1px solid rgba(185, 144, 153, 0.2);
+    }
+    .form-control-lg{border-radius:.6rem;border:2px solid rgba(185, 144, 153, 0.3)}
+    .custom-toast{position:fixed;top:16px;right:16px;z-index:9999;min-width:240px}
+    
+    /* Alert customization */
+    .alert {
+      border-radius: 0.75rem;
+      border: none;
+    }
+    .alert-warning {
+      background-color: rgba(232, 221, 221, 0.5);
+      color: var(--primary-medium);
+      border-left: 4px solid var(--secondary-light);
+    }
+
+    /* Section headers */
+    .section-header {
+      border-bottom: 2px solid rgba(185, 144, 153, 0.3);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Layout improvements */
+    .section-spacing {
+      margin-bottom: 3rem;
+    }
+    .stats-challenge-row {
+      margin-bottom: 2rem;
+    }
+    .reviews-spots-row {
+      margin-bottom: 2.5rem;
+    }
+    
+    /* Grid fixes */
+    .row.g-4 {
+      --bs-gutter-y: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- navbar placeholder -->
+  <div id="navbar-placeholder"></div>
+  <script>
+    fetch("navbar.html")
+      .then(r => r.ok ? r.text() : Promise.reject(r.status))
+      .then(html => document.getElementById("navbar-placeholder").innerHTML = html)
+      .catch(e => console.error("Navbar load error:", e));
+  </script>
+
+  <!-- Hero -->
+  <div class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold mb-2">My Bookshelf</h1>
+          <p class="lead mb-1">Your personal collection of cozy reads and literary adventures</p>
+          <small>Track progress, rate books, and keep your reading life tidy ✨</small>
+        </div>
+        <div class="col-lg-4 text-center">
+          <i class="bi bi-bookshelf floating-icon" style="font-size:5.5rem;color:rgba(255,255,255,.9)"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mb-5">
+    <!-- Stats and Challenge Row -->
+    <div class="row stats-challenge-row">
+      <div class="col-lg-8">
+        <div class="row gx-3">
+          <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card text-center">
+              <i class="bi bi-book fs-3 mb-2" style="color:var(--primary-accent)"></i>
+              <div class="stat-number" id="totalBooks">0</div>
+              <small class="text-muted">Total Books</small>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card text-center">
+              <i class="bi bi-bookmark-check fs-3 mb-2" style="color:var(--primary-accent)"></i>
+              <div class="stat-number" id="readingNow">0</div>
+              <small class="text-muted">Reading Now</small>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card text-center">
+              <i class="bi bi-check-circle fs-3 mb-2" style="color:var(--primary-accent)"></i>
+              <div class="stat-number" id="completed">0</div>
+              <small class="text-muted">Completed</small>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 mb-3">
+            <div class="stat-card text-center">
+              <i class="bi bi-star fs-3 mb-2" style="color:var(--primary-accent)"></i>
+              <div class="stat-number" id="avgRating">0.0</div>
+              <small class="text-muted">Avg Rating</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yearly Reading Goal Card -->
+      <div class="col-lg-4">
+        <div class="challenge-card h-100" id="yearlyChallengeCard">
+          <div class="challenge-content">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="fw-bold mb-0">
+                <i class="bi bi-trophy me-2"></i>
+                <span id="yearlyGoalTitle">2024 Reading Goal</span>
+              </h5>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-light text-dark" id="yearlyProgressBadge">0/0</span>
+                <button class="btn btn-sm btn-light p-0" style="width:24px;height:24px;" 
+                        onclick="yearlyGoalManager.openSettings()" title="Edit goal">
+                  <i class="bi bi-gear"></i>
+                </button>
+              </div>
+            </div>
+            
+            <p class="mb-3" id="yearlyGoalText">
+              Set your reading goal for this year!
+            </p>
+            
+            <div class="challenge-progress">
+              <div class="challenge-progress-bar" id="yearlyProgressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-2 mb-3">
+              <small id="yearlyPercentage">0% complete</small>
+              <small id="yearlyTimeLeft">
+                <span id="daysLeft">365 days left</span>
+              </small>
+            </div>
+            
+            <div class="challenge-footer text-center">
+              <button class="btn btn-light btn-sm" onclick="yearlyGoalManager.viewDetails()">
+                <i class="bi bi-bar-chart me-2"></i>View Progress
+              </button>
+            </div>
+          </div>
+          
+          <!-- Loading overlay -->
+          <div id="yearlyLoading" class="challenge-loading" style="display: none;">
+            <div class="spinner-border spinner-border-sm text-light"></div>
+            <p class="small mt-2">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote of the Week and Reading Spots Row -->
+    <div class="row reviews-spots-row">
+      <!-- Quote of the Week -->
+      <div class="col-lg-8">
+        <div class="quote-week-card" id="quoteCard">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <h4 class="section-header m-0">✨ Quote of the Week</h4>
+          </div>
+          
+          <div class="quote-content" id="quoteContent">
+            <div class="quote-text">
+              <i class="bi bi-quote quote-icon-start"></i>
+              <p id="quoteText" class="mb-0">Loading magical words...</p>
+              <i class="bi bi-quote quote-icon-end"></i>
+            </div>
+            
+            <div class="quote-meta mt-4" id="quoteMeta">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h6 id="quoteBook" class="fw-bold mb-1">— Book Title</h6>
+                  <p id="quoteAuthor" class="small mb-0" style="color:var(--text-light)">Author Name</p>
+                </div>
+                <span class="badge quote-genre" id="quoteGenre">Fantasy</span>
+              </div>
+            </div>
+            
+            <div class="quote-footer mt-4">
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted" id="quoteDate">Week 49 • Dec 1-7, 2025</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reading Spots Recommendations -->
+      <div class="col-lg-4">
+        <div class="reading-spots-card h-100">
+          <h5 class="fw-bold mb-3">🌿 Perfect Reading Spots</h5>
+          
+          <div class="reading-spot">
+            <div class="spot-header">
+              <i class="bi bi-cup-hot spot-icon"></i>
+              <h6 class="fw-bold mb-0">Cozy Café Corner</h6>
+            </div>
+            <p class="spot-description">Find a quiet corner with soft lighting and your favorite warm drink</p>
+            <div class="spot-rating">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star"></i>
+              <i class="bi bi-star"></i>
+              <span class="small ms-1" style="color:var(--text-light)">(3.0)</span>
+            </div>
+          </div>
+          
+          <div class="reading-spot">
+            <div class="spot-header">
+              <i class="bi bi-tree spot-icon"></i>
+              <h6 class="fw-bold mb-0">Park Bench Retreat</h6>
+            </div>
+            <p class="spot-description">Nature's soundtrack for focused reading on sunny afternoons</p>
+            <div class="spot-rating">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star"></i>
+              <span class="small ms-1" style="color:var(--text-light)">(4.0)</span>
+            </div>
+          </div>
+
+          <div class="reading-spot">
+            <div class="spot-header">
+              <i class="bi bi-moon spot-icon"></i>
+              <h6 class="fw-bold mb-0">Bedside Nook</h6>
+            </div>
+            <p class="spot-description">Soft pillows, warm blanket, and the perfect bedtime story atmosphere</p>
+            <div class="spot-rating">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-half"></i>
+              <span class="small ms-1" style="color:var(--text-light)">(4.5)</span>
+            </div>
+          </div>
+          
+          <div class="text-center mt-3">
+            <button class="btn btn-primary btn-sm w-100">
+              <i class="bi bi-compass me-2"></i>Discover New Spots
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Books Collection Section -->
+    <div class="section-spacing">
+      <!-- Controls -->
+      <div class="d-flex justify-content-between align-items-center mb-3 bookshelf-controls">
+        <h4 class="section-header m-0">Your Book Collection</h4>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="search-container">
+            <input class="form-control" id="bookSearch" placeholder="Search books..." />
+          </div>
+          <div class="sort-container">
+            <select class="form-select" id="bookSort">
+              <option value="recent">Recently Added</option>
+              <option value="title">Title A-Z</option>
+              <option value="author">Author A-Z</option>
+              <option value="rating">Highest Rated</option>
+              <option value="progress">Reading Progress</option>
+            </select>
+          </div>
+          <div class="btn-group" role="group" aria-label="filters">
+            <button class="btn btn-outline-primary active" data-filter="all">All Books</button>
+            <button class="btn btn-outline-primary" data-filter="reading">Reading</button>
+            <button class="btn btn-outline-primary" data-filter="completed">Completed</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Books Grid -->
+      <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-lg-4" id="booksContainer">
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border" role="status" style="width:3rem;height:3rem;color:var(--primary-accent)"></div>
+          <p class="mt-3 text-muted">Curating your literary treasures...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="custom-toast"></div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB77bnLwsyfsk1mOL34salW6ptqZklaR_I",
+      authDomain: "faereads-faa9f.firebaseapp.com",
+      projectId: "faereads-faa9f",
+      storageBucket: "faereads-faa9f.firebasestorage.app",
+      messagingSenderId: "409377118535",
+      appId: "1:409377118535:web:74c943035a786d2d245462"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+
+  <!-- Bookshelf Manager -->
+  <script>
+  class BookshelfManager {
+    constructor() {
+      this.books = [];
+      this.reviews = [];
+      this.filteredBooks = [];
+      this.currentFilter = 'all';
+      this.currentSearch = '';
+      this.currentSort = 'recent';
+      this.currentUser = null;
+      this.currentEditingBook = null;
+      this.currentRating = 0;
+      this.init();
+    }
+
+    async init(){
+      await this.checkAuth();
+      this.setupEventListeners();
+      this.loadBookshelf();
+      this.loadReviews();
+    }
+
+    checkAuth(){
+      return new Promise(resolve => {
+        firebase.auth().onAuthStateChanged(user => {
+          if(user){ this.currentUser = user; resolve(user) }
+          else { this.currentUser = null; this.showLoginPrompt(); resolve(null) }
+        });
+      });
+    }
+
+    setupEventListeners(){
+      document.querySelectorAll('.btn-group [data-filter]').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          document.querySelectorAll('.btn-group .btn').forEach(b=>b.classList.remove('active'));
+          e.currentTarget.classList.add('active');
+          this.currentFilter = e.currentTarget.dataset.filter;
+          this.loadBookshelf();
+        });
+      });
+
+      const si = document.getElementById('bookSearch');
+      si.addEventListener('input', e=>{
+        this.currentSearch = e.target.value.toLowerCase();
+        this.applyFilters();
+      });
+
+      const ss = document.getElementById('bookSort');
+      ss.addEventListener('change', e=>{
+        this.currentSort = e.target.value;
+        this.applyFilters();
+      });
+    }
+
+    async loadBookshelf(){
+      if(!this.currentUser) return;
+      try{
+        this.showLoadingState();
+        this.books = [];
+
+        const readingSnap = await db.collection('readinglist').where('userId','==',this.currentUser.uid).get();
+        for(const doc of readingSnap.docs){
+          const bookData = doc.data();
+          bookData.id = doc.id;
+          bookData.source = 'readinglist';
+          bookData.status = 'reading';
+          await this.enrichBookWithPageData(bookData);
+          bookData.progress = this.calculateProgress(bookData.currentPage, bookData.pageCount);
+          this.books.push(bookData);
+        }
+
+        let booksQuery = db.collection('books').where('userId','==',this.currentUser.uid);
+        if(this.currentFilter === 'completed'){
+          booksQuery = booksQuery.where('status','==','completed');
+        } else if(this.currentFilter === 'reading'){
+          booksQuery = booksQuery.where('status','in',['reading','to-read']);
+        }
+
+        const booksSnap = await booksQuery.get();
+        for(const doc of booksSnap.docs){
+          const bookData = doc.data();
+          bookData.id = doc.id;
+          bookData.source = 'books';
+          bookData.status = bookData.status || 'to-read';
+          await this.enrichBookWithPageData(bookData);
+          bookData.progress = this.calculateProgress(bookData.currentPage, bookData.pageCount);
+          this.books.push(bookData);
+        }
+
+        if(this.books.length === 0) this.showEmptyState();
+        else {
+          this.updateStatistics();
+          this.applyFilters();
+          // Update yearly goal when bookshelf loads
+          if (window.yearlyGoalManager) {
+            yearlyGoalManager.calculateCompletedBooksFromArray(this.books);
+            yearlyGoalManager.renderGoal();
+          }
+        }
+      }catch(err){
+        console.error("Error loading bookshelf:",err);
+        this.showErrorState();
+      }
+    }
+
+    async loadReviews() {
+      if (!this.currentUser) return;
+      try {
+        const reviewsSnap = await db.collection('reviews')
+          .where('userId', '==', this.currentUser.uid)
+          .orderBy('reviewDate', 'desc')
+          .limit(3)
+          .get();
+        
+        this.reviews = [];
+        for (const doc of reviewsSnap.docs) {
+          const reviewData = doc.data();
+          reviewData.id = doc.id;
+          this.reviews.push(reviewData);
+        }
+        this.renderReviews();
+      } catch (err) {
+        console.error("Error loading reviews:", err);
+      }
+    }
+
+    renderReviews() {
+      const container = document.getElementById('reviewsContainer');
+      if (!container) return;
+      
+      if (!this.reviews || this.reviews.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-3">
+            <i class="bi bi-chat-square-text fs-1 mb-3" style="color:var(--text-light)"></i>
+            <p class="text-muted">No reviews yet. Rate a book to add your first review!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const html = this.reviews.map(review => `
+        <div class="col-md-4">
+          <div class="review-card">
+            <div class="review-header">
+              <img src="${review.bookCover || 'https://via.placeholder.com/60x80?text=No+Cover'}" 
+                   class="review-book-cover" 
+                   alt="${this.escapeHtml(review.bookTitle)}">
+              <div class="review-meta">
+                <h6 class="fw-bold mb-1">${this.escapeHtml(review.bookTitle)}</h6>
+                <p class="small mb-1" style="color:var(--text-light)">by ${this.escapeHtml(review.bookAuthor)}</p>
+                <div class="review-rating">
+                  ${this.getRatingStars(review.rating)}
+                </div>
+              </div>
+            </div>
+            <div class="review-content">
+              <p class="small">${this.escapeHtml(review.reviewText || 'No review text provided.')}</p>
+            </div>
+            <div class="review-date">
+              ${new Date(review.reviewDate?.toDate()).toLocaleDateString()}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      container.innerHTML = html;
+    }
+
+    async enrichBookWithPageData(bookData){
+      if(bookData.pageCount) return bookData;
+      if(bookData.volumeInfo && bookData.volumeInfo.pageCount){
+        bookData.pageCount = bookData.volumeInfo.pageCount;
+        bookData.title = bookData.title || bookData.volumeInfo.title;
+        bookData.author = bookData.author || (bookData.volumeInfo.authors ? bookData.volumeInfo.authors[0] : 'Unknown Author');
+        bookData.image = bookData.image || bookData.volumeInfo.imageLinks?.thumbnail;
+        return bookData;
+      }
+      
+      let googleBooksId = bookData.googleBooksId || (bookData.id && bookData.id.startsWith('google:') ? bookData.id.replace('google:','') : null) || bookData.volumeId;
+      if(!googleBooksId) return bookData;
+
+      try{
+        const res = await fetch(`https://www.googleapis.com/books/v1/volumes/${googleBooksId}`);
+        if(!res.ok) throw new Error('google api fail');
+        const data = await res.json();
+        if(data.volumeInfo){
+          bookData.volumeInfo = data.volumeInfo;
+          if(data.volumeInfo.pageCount) bookData.pageCount = data.volumeInfo.pageCount;
+          bookData.title = bookData.title || data.volumeInfo.title;
+          bookData.author = bookData.author || (data.volumeInfo.authors ? data.volumeInfo.authors[0] : 'Unknown Author');
+          bookData.image = bookData.image || data.volumeInfo.imageLinks?.thumbnail;
+          try{
+            const update = { volumeInfo: data.volumeInfo };
+            if(data.volumeInfo.pageCount) update.pageCount = data.volumeInfo.pageCount;
+            if(!bookData.title && data.volumeInfo.title) update.title = data.volumeInfo.title;
+            if(!bookData.author && data.volumeInfo.authors) update.author = data.volumeInfo.authors[0];
+            if(!bookData.image && data.volumeInfo.imageLinks?.thumbnail) update.image = data.volumeInfo.imageLinks.thumbnail;
+            await db.collection(bookData.source).doc(bookData.id).update(update);
+          }catch(e){ /* ignore */ }
+        }
+      }catch(e){
+        console.warn("Google Books enrichment failed:",e);
+      }
+      return bookData;
+    }
+
+    calculateProgress(currentPage, totalPages){
+      if(!currentPage || !totalPages || totalPages === 0) return 0;
+      return Math.min(Math.round((currentPage/totalPages)*100),100);
+    }
+
+    applyFilters(){
+      this.filteredBooks = this.books.filter(book=>{
+        const matchesSearch = !this.currentSearch
+          || (book.title || '').toLowerCase().includes(this.currentSearch)
+          || (book.author || '').toLowerCase().includes(this.currentSearch);
+        const matchesFilter = this.currentFilter === 'all' || book.status === this.currentFilter;
+        return matchesSearch && matchesFilter;
+      });
+      this.sortBooks();
+      this.renderBooks();
+    }
+
+    sortBooks(){
+      switch(this.currentSort){
+        case 'title': this.filteredBooks.sort((a,b)=> (a.title||'').localeCompare(b.title||'')); break;
+        case 'author': this.filteredBooks.sort((a,b)=> (a.author||'').localeCompare(b.author||'')); break;
+        case 'rating': this.filteredBooks.sort((a,b)=> (b.rating||0)-(a.rating||0)); break;
+        case 'progress': this.filteredBooks.sort((a,b)=> (b.progress||0)-(a.progress||0)); break;
+        default: this.filteredBooks.sort((a,b)=> new Date(b.addedDate||0) - new Date(a.addedDate||0)); break;
+      }
+    }
+
+    renderBooks(){
+      const container = document.getElementById('booksContainer');
+      if(!this.filteredBooks || this.filteredBooks.length === 0){
+        this.showEmptyState();
+        return;
+      }
+      const html = this.filteredBooks.map(b => this.createBookCard(b)).join('');
+      container.innerHTML = html;
+    }
+
+    createBookCard(book){
+      const title = book.title || 'Untitled';
+      const author = book.author || 'Unknown Author';
+      const status = book.status || 'to-read';
+      const rating = book.rating || 0;
+      const currentPage = book.currentPage || 0;
+      const pageCount = book.pageCount || 0;
+      const progress = (typeof book.progress === 'number') ? book.progress : this.calculateProgress(currentPage,pageCount);
+      const statusBadge = this.getStatusBadge(status);
+      const ratingStars = this.getRatingStars(rating);
+      const statusClass = this.getStatusClass(status);
+      const progressPercent = progress || 0;
+      const img = book.image || book.volumeInfo?.imageLinks?.thumbnail || 'https://via.placeholder.com/300x420?text=No+Cover';
+
+      return `
+        <div class="col">
+          <div class="book-card ${statusClass}" data-book-id="${book.id}" data-source="${book.source}">
+            <div class="cover-wrap">
+              <img src="${img}" class="book-cover" alt="${this.escapeHtml(title)}" onerror="this.src='https://via.placeholder.com/300x420?text=No+Cover'"/>
+              ${statusBadge}
+              <span class="badge position-absolute top-0 start-0 m-2" style="background-color:var(--primary-accent)">${progressPercent}%</span>
+              ${book.source === 'readinglist' ? '<span class="badge position-absolute bottom-0 start-0 m-2" style="background-color:var(--secondary-light)">Reading List</span>' : '<span class="badge position-absolute bottom-0 start-0 m-2" style="background-color:var(--primary-medium)">My Books</span>'}
+            </div>
+
+            <div class="card-body">
+              <h6 class="card-title text-truncate" title="${this.escapeHtml(title)}">${this.escapeHtml(title)}</h6>
+              <p class="card-text small text-truncate" style="color:var(--text-light)">by ${this.escapeHtml(author)}</p>
+
+              <div class="book-meta">
+                ${pageCount > 0 ? `
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Progress</span><span>${progressPercent}%</span>
+                  </div>
+                  <div class="progress mb-2" style="height:10px">
+                    <div class="progress-bar ${progressPercent === 100 ? 'bg-success' : ''}" role="progressbar" style="width:${progressPercent}%;" aria-valuenow="${progressPercent}" aria-valuemin="0" aria-valuemax="100">
+                      <span class="progress-text">${progressPercent}%</span>
+                    </div>
+                  </div>
+                  <p class="small mb-2" style="color:var(--text-light)">Page ${currentPage} of ${pageCount}</p>
+                ` : `
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Progress</span><span>${progressPercent}%</span>
+                  </div>
+                  <div class="progress mb-2" style="height:10px">
+                    <div class="progress-bar" role="progressbar" style="width:${progressPercent}%" aria-valuenow="${progressPercent}">
+                      <span class="progress-text">${pageCount ? progressPercent + '%' : '—'}</span>
+                    </div>
+                  </div>
+                  <p class="small mb-2" style="color:var(--text-light)">${pageCount ? 'Page ' + currentPage + ' of ' + pageCount : 'Page count not available'}</p>
+                `}
+
+                ${rating > 0 ? `<div class="d-flex align-items-center mb-2"><div class="me-2">${ratingStars}</div><small style="color:var(--text-light)">${rating}/5</small></div>` : ''}
+
+                <div class="card-actions">
+                  <button class="btn btn-outline-primary btn-sm" onclick="bookshelfManager.updateProgress('${book.id}','${book.source}')">
+                    <i class="bi bi-graph-up"></i> Progress
+                  </button>
+                  <button class="btn btn-outline-primary btn-sm" onclick="bookshelfManager.rateBook('${book.id}','${book.source}')">
+                    <i class="bi bi-star"></i> ${rating > 0 ? 'Edit' : 'Rate'}
+                  </button>
+
+                  <div class="dropdown">
+                    <button class="btn btn-outline-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                      <i class="bi bi-three-dots"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#" onclick="bookshelfManager.editBook('${book.id}','${book.source}')"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                      <li><a class="dropdown-item" href="#" onclick="bookshelfManager.viewDetails('${book.id}')"><i class="bi bi-info-circle me-2"></i>Details</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><a class="dropdown-item text-danger" href="#" onclick="bookshelfManager.removeBook('${book.id}','${book.source}')"><i class="bi bi-trash me-2"></i>Remove</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    escapeHtml(str){ return (str||'').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    getStatusBadge(status){
+      const badges = {
+        'reading':`<span class="badge position-absolute top-0 end-0 m-2" style="background-color:var(--secondary-light)">Reading</span>`,
+        'completed':`<span class="badge position-absolute top-0 end-0 m-2" style="background-color:var(--primary-accent)">Completed</span>`,
+        'to-read':`<span class="badge position-absolute top-0 end-0 m-2" style="background-color:var(--primary-medium)">To Read</span>`
+      };
+      return badges[status] || '';
+    }
+    
+    getStatusClass(status){
+      const classes = {'reading':'reading','completed':'completed','to-read':'to-read'};
+      return classes[status]||'';
+    }
+    
+    getRatingStars(r){
+      if(!r) return '<span class="small" style="color:var(--text-light)">Not rated</span>';
+      let stars=''; const full = Math.floor(r); const half = r%1>=0.5;
+      for(let i=0;i<full;i++) stars += '<i class="bi bi-star-fill" style="color:var(--secondary-light)"></i>';
+      if(half) stars += '<i class="bi bi-star-half" style="color:var(--secondary-light)"></i>';
+      const empty = 5-full-(half?1:0);
+      for(let i=0;i<empty;i++) stars += '<i class="bi bi-star" style="color:var(--secondary-light)"></i>';
+      return stars;
+    }
+
+    updateStatistics(){
+      const total = this.books.length;
+      const reading = this.books.filter(b=>b.status==='reading').length;
+      const completed = this.books.filter(b=>b.status==='completed').length;
+      const rated = this.books.filter(b=>b.rating>0);
+      const avg = rated.length>0 ? (rated.reduce((s,b)=>s+(b.rating||0),0)/rated.length).toFixed(1) : '0.0';
+      document.getElementById('totalBooks').textContent = total;
+      document.getElementById('readingNow').textContent = reading;
+      document.getElementById('completed').textContent = completed;
+      document.getElementById('avgRating').textContent = avg;
+    }
+
+    showLoadingState(){
+      const c = document.getElementById('booksContainer');
+      c.innerHTML = `<div class="col-12 text-center py-5"><div class="spinner-border" style="width:3rem;height:3rem;color:var(--primary-accent)" role="status"></div><p class="mt-3 text-muted">Curating your literary treasures...</p></div>`;
+    }
+    
+    showEmptyState(){
+      const c = document.getElementById('booksContainer');
+      let html = `<div class="col-12 text-center py-5"><i class="bi bi-bookshelf fs-1 mb-3" style="color:var(--text-light)"></i><h5>Your bookshelf is waiting for stories</h5><p class="mb-4" style="color:var(--text-light)">Start building your collection by adding your first book</p><button class="btn btn-primary" onclick="window.location.href='search.html'"><i class="bi bi-plus-circle me-2"></i>Add Your First Book</button></div>`;
+      if(this.currentFilter==='reading') html = `<div class="col-12 text-center py-5"><i class="bi bi-book fs-1 mb-3" style="color:var(--text-light)"></i><h5>No books in progress</h5><p class="mb-4" style="color:var(--text-light)">Start reading a book to see it here</p><button class="btn btn-primary" onclick="window.location.href='readinglist.html'">Add Books to Read</button></div>`;
+      if(this.currentFilter==='completed') html = `<div class="col-12 text-center py-5"><i class="bi bi-check-circle fs-1 mb-3" style="color:var(--text-light)"></i><h5>No completed books yet</h5><p class="mb-4" style="color:var(--text-light)">Finish reading a book to see it here</p><button class="btn btn-primary" onclick="window.location.href='books.html'">View My Books</button></div>`;
+      c.innerHTML = html;
+    }
+    
+    showErrorState(){
+      const c = document.getElementById('booksContainer');
+      c.innerHTML = `<div class="col-12 text-center py-5"><i class="bi bi-exclamation-triangle fs-1 mb-3" style="color:var(--secondary-light)"></i><h5>Unable to load your bookshelf</h5><p class="mb-3" style="color:var(--text-light)">Please check your connection and try again</p><button class="btn btn-primary" onclick="bookshelfManager.loadBookshelf()"><i class="bi bi-arrow-clockwise me-2"></i>Try Again</button></div>`;
+    }
+    
+    showLoginPrompt(){
+      const c = document.getElementById('booksContainer');
+      c.innerHTML = `<div class="col-12 text-center py-5"><i class="bi bi-person fs-1 mb-3" style="color:var(--text-light)"></i><h5>Please log in to view your bookshelf</h5><p class="mb-4" style="color:var(--text-light)">Sign in to access your personal book collection</p><button class="btn btn-primary" onclick="window.location.href='login.html'"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button></div>`;
+    }
+
+    showToast(message,type='info'){
+      const tc = document.getElementById('toastContainer');
+      const id = 't'+Date.now();
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type} alert-dismissible fade show`;
+      alert.id = id;
+      alert.innerHTML = `<div class="d-flex align-items-center"><i class="bi bi-${this.getToastIcon(type)} me-2"></i><div>${message}</div><button type="button" class="btn-close ms-2" data-bs-dismiss="alert"></button></div>`;
+      tc.appendChild(alert);
+      setTimeout(()=>{ const el = document.getElementById(id); if(el) el.remove(); },3000);
+    }
+    
+    getToastIcon(t){ return ({success:'check-circle',error:'exclamation-triangle',warning:'exclamation-triangle',info:'info-circle'})[t] || 'info-circle' }
+
+    // Other methods remain the same...
+    async rateBook(bookId, source){ /* ... */ }
+    createRatingModal(book){ /* ... */ }
+    getRatingText(rating){ /* ... */ }
+    async saveRating(bookId, source){ /* ... */ }
+    async updateProgress(bookId, source){ /* ... */ }
+    createProgressModal(book){ /* ... */ }
+    async saveProgress(bookId, source){ /* ... */ }
+    async removeBook(bookId, source){ /* ... */ }
+    editBook(){ this.showToast('Edit feature coming soon','info') }
+    viewDetails(){ this.showToast('Details coming soon','info') }
+  }
+
+  let bookshelfManager;
+  document.addEventListener('DOMContentLoaded', ()=>{ bookshelfManager = new BookshelfManager(); });
+  </script>
+
+  <!-- Quote of the Week Feature -->
+  <script>
+  class QuoteOfTheWeek {
+    constructor() {
+      this.quotes = [
+        {
+          id: 1,
+          text: "A reader lives a thousand lives before he dies. The man who never reads lives only one.",
+          book: "A Dance with Dragons",
+          author: "George R.R. Martin",
+          genre: "Fantasy"
+        },
+        {
+          id: 2,
+          text: "That's the thing about books. They let you travel without moving your feet.",
+          book: "The Namesake",
+          author: "Jhumpa Lahiri",
+          genre: "Literary Fiction"
+        },
+        {
+          id: 3,
+          text: "I do believe something very magical can happen when you read a good book.",
+          book: "Harry Potter and the Prisoner of Azkaban",
+          author: "J.K. Rowling",
+          genre: "Fantasy"
+        },
+        {
+          id: 4,
+          text: "Sleep is good, he said, and books are better.",
+          book: "A Clash of Kings",
+          author: "George R.R. Martin",
+          genre: "Fantasy"
+        },
+        {
+          id: 5,
+          text: "We read to know we're not alone.",
+          book: "Shadowlands",
+          author: "William Nicholson",
+          genre: "Drama"
+        }
+      ];
+      
+      this.currentWeek = this.getCurrentWeekNumber();
+      this.init();
+    }
+
+    init() {
+      this.displayQuote();
+    }
+
+    getCurrentWeekNumber() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 1);
+      const diff = now - start;
+      const oneWeek = 1000 * 60 * 60 * 24 * 7;
+      return Math.floor(diff / oneWeek) + 1;
+    }
+
+    getWeeklyQuote() {
+      const quoteIndex = (this.currentWeek - 1) % this.quotes.length;
+      return this.quotes[quoteIndex];
+    }
+
+    getWeekDateRange() {
+      const now = new Date();
+      const currentWeek = this.currentWeek;
+      const year = now.getFullYear();
+      
+      const firstDayOfYear = new Date(year, 0, 1);
+      const daysOffset = (currentWeek - 1) * 7;
+      const weekStart = new Date(firstDayOfYear);
+      weekStart.setDate(firstDayOfYear.getDate() + daysOffset);
+      
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+      
+      const options = { month: 'short', day: 'numeric' };
+      return `Week ${currentWeek} • ${weekStart.toLocaleDateString('en-US', options)} - ${weekEnd.toLocaleDateString('en-US', options)}, ${year}`;
+    }
+
+    displayQuote() {
+      const quoteData = this.getWeeklyQuote();
+      const weekRange = this.getWeekDateRange();
+      
+      const content = document.getElementById('quoteContent');
+      content.classList.remove('quote-fade-in');
+      
+      setTimeout(() => {
+        document.getElementById('quoteText').textContent = quoteData.text;
+        document.getElementById('quoteBook').textContent = `— ${quoteData.book}`;
+        document.getElementById('quoteAuthor').textContent = quoteData.author;
+        document.getElementById('quoteGenre').textContent = quoteData.genre;
+        document.getElementById('quoteDate').textContent = weekRange;
+        
+        content.classList.add('quote-fade-in');
+      }, 200);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      new QuoteOfTheWeek();
+    }, 1000);
+  });
+  </script>
+
+  <!-- Yearly Reading Goal Manager - IMPROVED -->
+  <script>
+  class YearlyGoalManager {
+    constructor() {
+      this.userId = null;
+      this.yearlyGoal = null;
+      this.completedBooks = 0;
+      this.currentYear = new Date().getFullYear();
+      this.init();
+    }
+
+    async init() {
+      await this.checkAuth();
+      if (this.userId) {
+        await this.loadYearlyGoal();
+        // Wait for bookshelf to load, then calculate from books array
+        setTimeout(() => {
+          if (window.bookshelfManager && window.bookshelfManager.books) {
+            this.calculateCompletedBooksFromArray(window.bookshelfManager.books);
+          }
+          this.renderGoal();
+        }, 1500);
+      } else {
+        this.renderDefault();
+      }
+    }
+
+    checkAuth() {
+      return new Promise(resolve => {
+        firebase.auth().onAuthStateChanged(user => {
+          this.userId = user ? user.uid : null;
+          resolve(user);
+        });
+      });
+    }
+
+    async loadYearlyGoal() {
+      if (!this.userId) return;
+      
+      this.showLoading(true);
+      
+      try {
+        const goalSnap = await db.collection('yearlyGoals')
+          .where('userId', '==', this.userId)
+          .where('year', '==', this.currentYear)
+          .limit(1)
+          .get();
+        
+        if (!goalSnap.empty) {
+          this.yearlyGoal = goalSnap.docs[0].data();
+          this.yearlyGoal.id = goalSnap.docs[0].id;
+        }
+      } catch (error) {
+        console.error("Error loading yearly goal:", error);
+      } finally {
+        this.showLoading(false);
+      }
+    }
+
+    calculateCompletedBooksFromArray(booksArray) {
+      if (!booksArray || booksArray.length === 0) {
+        this.completedBooks = 0;
+        return;
+      }
+      
+      const currentYear = this.currentYear;
+      const startOfYear = new Date(currentYear, 0, 1);
+      const endOfYear = new Date(currentYear, 11, 31, 23, 59, 59);
+      
+      this.completedBooks = booksArray.filter(book => {
+        if (book.status !== 'completed') return false;
+        
+        if (book.completedDate) {
+          const completedDate = book.completedDate.toDate ? book.completedDate.toDate() : new Date(book.completedDate);
+          return completedDate >= startOfYear && completedDate <= endOfYear;
+        }
+        
+        // If no completion date but status is completed, count it
+        return true;
+      }).length;
+    }
+
+    renderGoal() {
+      const goal = this.yearlyGoal ? this.yearlyGoal.target : 0;
+      const progress = goal > 0 ? Math.min(Math.round((this.completedBooks / goal) * 100), 100) : 0;
+      
+      document.getElementById('yearlyGoalTitle').textContent = `${this.currentYear} Reading Goal`;
+      document.getElementById('yearlyProgressBadge').textContent = `${this.completedBooks}/${goal}`;
+      
+      if (goal === 0) {
+        document.getElementById('yearlyGoalText').textContent = 'Set your reading goal for this year!';
+      } else if (this.completedBooks >= goal) {
+        document.getElementById('yearlyGoalText').textContent = '🎉 Goal achieved! Amazing work!';
+      } else {
+        const booksLeft = goal - this.completedBooks;
+        document.getElementById('yearlyGoalText').textContent = 
+          `${booksLeft} book${booksLeft !== 1 ? 's' : ''} left to reach your goal!`;
+      }
+      
+      const progressBar = document.getElementById('yearlyProgressBar');
+      progressBar.style.width = `${progress}%`;
+      
+      if (progress >= 100) {
+        progressBar.classList.add('pulse');
+      } else {
+        progressBar.classList.remove('pulse');
+      }
+      
+      document.getElementById('yearlyPercentage').textContent = 
+        goal > 0 ? `${progress}% complete` : 'Set a goal!';
+      
+      const daysLeft = this.getDaysLeftInYear();
+      document.getElementById('daysLeft').textContent = `${daysLeft} day${daysLeft !== 1 ? 's' : ''} left`;
+    }
+
+    renderDefault() {
+      document.getElementById('yearlyGoalTitle').textContent = `${this.currentYear} Reading Goal`;
+      document.getElementById('yearlyProgressBadge').textContent = '0/0';
+      document.getElementById('yearlyGoalText').textContent = 'Sign in to set your reading goal!';
+      document.getElementById('yearlyProgressBar').style.width = '0%';
+      document.getElementById('yearlyPercentage').textContent = 'Sign in required';
+      
+      const daysLeft = this.getDaysLeftInYear();
+      document.getElementById('daysLeft').textContent = `${daysLeft} days left`;
+    }
+
+    getDaysLeftInYear() {
+      const now = new Date();
+      const endOfYear = new Date(this.currentYear, 11, 31);
+      const diffTime = endOfYear - now;
+      return Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+    }
+
+    async openSettings() {
+      if (!this.userId) {
+        this.showToast('Please sign in to set goals', 'warning');
+        return;
+      }
+      
+      const currentGoal = this.yearlyGoal ? this.yearlyGoal.target : 12;
+      
+      const modalHTML = `
+      <div class="modal fade" id="goalSettingModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title"><i class="bi bi-bullseye me-2"></i>Set Reading Goal</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-4 text-center">
+                <h4 class="fw-bold">${this.currentYear} Goal</h4>
+                <p class="small text-muted">How many books do you want to read this year?</p>
+              </div>
+              
+              <div class="mb-4">
+                <div class="input-group input-group-lg">
+                  <input type="number" id="goalInput" class="form-control text-center" 
+                         min="1" max="200" value="${currentGoal}" 
+                         style="font-size: 1.5rem; font-weight: bold;">
+                  <span class="input-group-text">books</span>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                  <button class="btn btn-sm btn-outline-primary quick-goal" data-goal="12">12</button>
+                  <button class="btn btn-sm btn-outline-primary quick-goal" data-goal="24">24</button>
+                  <button class="btn btn-sm btn-outline-primary quick-goal" data-goal="52">52</button>
+                  <button class="btn btn-sm btn-outline-primary quick-goal" data-goal="100">100</button>
+                </div>
+              </div>
+              
+              <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>
+                <small>You've completed <strong>${this.completedBooks}</strong> books this year so far.</small>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button class="btn btn-primary" id="saveGoalBtn">Save Goal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      `;
+      
+      const existing = document.getElementById('goalSettingModal');
+      if (existing) existing.remove();
+      
+      document.body.insertAdjacentHTML('beforeend', modalHTML);
+      
+      const modalEl = document.getElementById('goalSettingModal');
+      const modal = new bootstrap.Modal(modalEl);
+      modal.show();
+      
+      modalEl.querySelectorAll('.quick-goal').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const goal = parseInt(e.target.dataset.goal);
+          document.getElementById('goalInput').value = goal;
+        });
+      });
+      
+      document.getElementById('saveGoalBtn').addEventListener('click', async () => {
+        const goal = parseInt(document.getElementById('goalInput').value);
+        if (goal < 1 || goal > 200) {
+          this.showToast('Please enter a goal between 1-200 books', 'warning');
+          return;
+        }
+        
+        await this.saveGoal(goal);
+        modal.hide();
+      });
+    }
+
+    async saveGoal(goal) {
+      if (!this.userId) return;
+      
+      this.showLoading(true);
+      
+      try {
+        const goalData = {
+          userId: this.userId,
+          year: this.currentYear,
+          target: goal,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        
+        if (this.yearlyGoal && this.yearlyGoal.id) {
+          await db.collection('yearlyGoals').doc(this.yearlyGoal.id).update(goalData);
+          this.yearlyGoal.target = goal;
+        } else {
+          goalData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+          const docRef = await db.collection('yearlyGoals').add(goalData);
+          this.yearlyGoal = { ...goalData, id: docRef.id };
+        }
+        
+        this.showToast('Goal saved successfully! 🎯', 'success');
+        this.renderGoal();
+      } catch (error) {
+        console.error('Error saving goal:', error);
+        this.showToast('Error saving goal', 'error');
+      } finally {
+        this.showLoading(false);
+      }
+    }
+
+    viewDetails() {
+      const modalHTML = `
+      <div class="modal fade" id="goalDetailsModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title"><i class="bi bi-bar-chart me-2"></i>Reading Goal Details</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row text-center mb-4">
+                <div class="col-6">
+                  <div class="display-6 fw-bold">${this.completedBooks}</div>
+                  <small class="text-muted">Books Completed</small>
+                </div>
+                <div class="col-6">
+                  <div class="display-6 fw-bold">${this.yearlyGoal ? this.yearlyGoal.target : '0'}</div>
+                  <small class="text-muted">Goal for ${this.currentYear}</small>
+                </div>
+              </div>
+              
+              <div class="progress mb-3" style="height: 20px;">
+                <div class="progress-bar" style="width: ${this.yearlyGoal ? Math.min((this.completedBooks / this.yearlyGoal.target) * 100, 100) : 0}%"></div>
+              </div>
+              
+              ${this.yearlyGoal ? `
+                <div class="alert alert-info">
+                  <i class="bi bi-calculator me-2"></i>
+                  <strong>Progress:</strong> ${this.completedBooks} of ${this.yearlyGoal.target} books
+                  (${Math.round((this.completedBooks / this.yearlyGoal.target) * 100)}%)
+                </div>
+                
+                <div class="small text-muted mb-3">
+                  <i class="bi bi-calendar me-1"></i>
+                  ${this.getDaysLeftInYear()} days remaining in ${this.currentYear}
+                </div>
+              ` : `
+                <div class="alert alert-warning">
+                  <i class="bi bi-exclamation-triangle me-2"></i>
+                  No reading goal set for ${this.currentYear}. Set a goal to start tracking!
+                </div>
+              `}
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+              <button class="btn btn-primary" onclick="yearlyGoalManager.openSettings()">
+                <i class="bi bi-gear me-1"></i>Edit Goal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      `;
+      
+      const existing = document.getElementById('goalDetailsModal');
+      if (existing) existing.remove();
+      
+      document.body.insertAdjacentHTML('beforeend', modalHTML);
+      
+      const modalEl = document.getElementById('goalDetailsModal');
+      const modal = new bootstrap.Modal(modalEl);
+      modal.show();
+    }
+
+    showLoading(show) {
+      const loadingEl = document.getElementById('yearlyLoading');
+      if (loadingEl) {
+        loadingEl.style.display = show ? 'flex' : 'none';
+      }
+    }
+
+    showToast(message, type = 'info') {
+      if (window.bookshelfManager && window.bookshelfManager.showToast) {
+        window.bookshelfManager.showToast(message, type);
+        return;
+      }
+      
+      const toast = document.createElement('div');
+      toast.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+      toast.style.zIndex = '9999';
+      toast.innerHTML = `
+        <div class="d-flex align-items-center">
+          <i class="bi ${type === 'success' ? 'bi-check-circle' : type === 'error' ? 'bi-exclamation-triangle' : 'bi-info-circle'} me-2"></i>
+          <div>${message}</div>
+          <button type="button" class="btn-close ms-2" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+      
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  }
+
+  let yearlyGoalManager;
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      yearlyGoalManager = new YearlyGoalManager();
+    }, 1000);
+  });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

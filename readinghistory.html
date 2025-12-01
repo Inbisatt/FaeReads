@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Insights | FaeReads🌻</title>
+  <link rel="icon" type="image/png" href="../images/faereads-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    :root {
+      --primary: #4B3A2F;
+      --secondary: #7b6a5e;
+      --accent: #A6B49C;
+      --light: #FFF9F3;
+      --border: #E6D5C3;
+    }
+
+    .stat-card {
+      background: var(--light);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 32px rgba(75, 58, 47, 0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #D9B8A3);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(75, 58, 47, 0.15);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: 'Playfair Display', serif;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .stat-label {
+      color: var(--secondary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .progress-ring {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+    }
+
+    .progress-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 8;
+    }
+
+    .progress-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 283;
+      stroke-dashoffset: 283;
+      transition: stroke-dashoffset 1.5s ease;
+    }
+
+    .progress-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      fill: var(--primary);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .book-cover-small {
+      width: 85px;
+      height: 120px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #FAF7F2, #F0F7F0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      font-size: 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-cover-small::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(166, 180, 156, 0.1), rgba(217, 184, 163, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .book-cover-small:hover {
+      transform: scale(1.1) rotate(2deg);
+      border-color: var(--accent);
+      box-shadow: 0 8px 25px rgba(75, 58, 47, 0.2);
+    }
+
+    .book-cover-small:hover::before {
+      opacity: 1;
+    }
+
+    .book-cover-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9px;
+    }
+
+    .achievement-badge {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #CBB68A, #D9B8A3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 2rem;
+      box-shadow: 0 6px 20px rgba(203, 182, 138, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .achievement-badge::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+    }
+
+    .achievement-badge:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 10px 30px rgba(203, 182, 138, 0.6);
+    }
+
+    .achievement-badge:hover::before {
+      left: 100%;
+    }
+
+    .empty-stats {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--secondary);
+    }
+
+    .insight-card {
+      background: linear-gradient(135deg, #F0F7F0, var(--light));
+      border-left: 5px solid var(--accent);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 200px;
+      margin: 20px 0;
+    }
+
+    .feature-badge {
+      background: linear-gradient(135deg, var(--accent), #8fa085);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 5px;
+      box-shadow: 0 4px 15px rgba(166, 180, 156, 0.3);
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .stats-highlight {
+      background: linear-gradient(135deg, var(--light), #F0F7F0);
+      border: 2px dashed var(--accent);
+    }
+
+    .reading-streak {
+      background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .stat-number {
+        font-size: 2.2rem;
+      }
+      
+      .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        gap: 12px;
+      }
+      
+      .book-cover-small {
+        width: 70px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+
+  <main class="container mt-4 mb-5">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="text-center mb-3" style="font-family:'Playfair Display',serif; color:var(--primary);">Your Reading Universe 🌟</h2>
+        <p class="text-center text-muted mb-5">Discover the magic of your reading journey with beautiful insights and achievements!</p>
+        
+        <!-- Main Stats Container -->
+        <div id="statsContent">
+          <div class="text-center py-5">
+            <div class="spinner-border text-danger" role="status" style="width: 3rem; height: 3rem;"></div>
+            <p class="mt-3 text-muted">Preparing your reading universe... ✨</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-4">
+      <a href="dashboard.html" class="btn btn-outline-danger">⬅ Back to Dashboard</a>
+    </div>
+  </main>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="../script.js"></script>
+
+  <script>
+    let pageInitialized = false;
+
+    function initPage() {
+        if (pageInitialized) return;
+        pageInitialized = true;
+        
+        fetch("navbar.html")
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById("navbar-placeholder").innerHTML = html;
+                waitForFirebaseAuth();
+            })
+            .catch(err => {
+                waitForFirebaseAuth();
+            });
+    }
+
+    function waitForFirebaseAuth() {
+        const auth = firebase.auth();
+        
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                loadEnhancedStats(user.uid);
+            } else {
+                showContent(`
+                    <div class="empty-stats">
+                        <div style="font-size: 5rem;" class="floating">🔐</div>
+                        <h4>Welcome to Your Reading Universe</h4>
+                        <p class="text-muted">Sign in to explore your reading insights</p>
+                        <a href="login.html" class="btn btn-danger mt-3 pulse">Begin Journey</a>
+                    </div>
+                `);
+            }
+        });
+    }
+
+    function loadEnhancedStats(userId) {
+        document.getElementById('statsContent').innerHTML = `
+            <div class="text-center py-5">
+                <div class="spinner-border text-danger" role="status" style="width: 3rem; height: 3rem;"></div>
+                <p class="mt-3 text-muted">Exploring your reading universe... 🌌</p>
+            </div>
+        `;
+        
+        firebase.firestore()
+            .collection('books')
+            .where('userId', '==', userId)
+            .get()
+            .then(snapshot => {
+                if (snapshot.empty) {
+                    showContent(`
+                        <div class="empty-stats">
+                            <div style="font-size: 5rem;" class="floating">📚</div>
+                            <h4>Your Reading Universe Awaits</h4>
+                            <p class="text-muted">Start adding books to unlock magical insights!</p>
+                            <a href="search.html" class="btn btn-danger mt-3 pulse">Discover Books</a>
+                        </div>
+                    `);
+                    return;
+                }
+
+                const books = [];
+                snapshot.forEach(doc => books.push(doc.data()));
+                renderEnhancedStats(books);
+            })
+            .catch(error => {
+                showContent(`
+                    <div class="empty-stats">
+                        <div style="font-size: 5rem;">❌</div>
+                        <h4>Cosmic Error</h4>
+                        <p class="text-muted">We couldn't load your reading universe</p>
+                        <button onclick="location.reload()" class="btn btn-danger mt-3">Retry</button>
+                    </div>
+                `);
+            });
+    }
+
+    function renderEnhancedStats(books) {
+        // Enhanced calculations
+        const totalBooks = books.length;
+        const completedBooks = books.filter(b => b.status === 'completed' || b.progress === 100).length;
+        const readingBooks = books.filter(b => b.status === 'reading' || (b.progress > 0 && b.progress < 100)).length;
+        const wishlistBooks = books.filter(b => b.listType === 'wishlist').length;
+        
+        // Advanced stats
+        const completionRate = totalBooks > 0 ? Math.round((completedBooks / totalBooks) * 100) : 0;
+        const readingProgress = books.filter(b => b.progress > 0).reduce((sum, b) => sum + (b.progress || 0), 0) / totalBooks || 0;
+        const uniqueAuthors = [...new Set(books.map(b => b.author).filter(Boolean))].length;
+        
+        // Recent books
+        const recentBooks = [...books].sort((a, b) => 
+            (b.addedAt?.toDate?.() || 0) - (a.addedAt?.toDate?.() || 0)
+        ).slice(0, 12);
+
+        // Monthly progress
+        const monthlyGoal = 5;
+        const thisMonthBooks = books.filter(book => {
+            const addedDate = book.addedAt?.toDate();
+            const now = new Date();
+            return addedDate && addedDate.getMonth() === now.getMonth() && addedDate.getFullYear() === now.getFullYear();
+        }).length;
+        const monthlyProgress = Math.min(thisMonthBooks, monthlyGoal);
+        const goalPercentage = (monthlyProgress / monthlyGoal) * 100;
+
+        const content = `
+            <!-- Quick Stats Overview -->
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-number">${totalBooks}</div>
+                        <div class="stat-label">Total Books</div>
+                        <div class="feature-badge">Library Size</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">📖</div>
+                        <div class="stat-number">${completedBooks}</div>
+                        <div class="stat-label">Books Read</div>
+                        <div class="feature-badge">${completionRate}% Complete</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-number">${readingBooks}</div>
+                        <div class="stat-label">In Progress</div>
+                        <div class="feature-badge">${Math.round(readingProgress)}% Avg</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">💝</div>
+                        <div class="stat-number">${wishlistBooks}</div>
+                        <div class="stat-label">Wishlist</div>
+                        <div class="feature-badge">Future Reads</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress & Goals -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="stat-card text-center stats-highlight">
+                        <h5 style="color:var(--primary); font-family: 'Playfair Display', serif;">Monthly Reading Goal</h5>
+                        <div class="progress-ring">
+                            <svg viewBox="0 0 100 100" class="progress-circle">
+                                <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="progress-fill" cx="50" cy="50" r="45" id="goalProgressCircle"></circle>
+                                <text class="progress-text" x="50" y="50" text-anchor="middle" dy="0.3em">${monthlyProgress}/${monthlyGoal}</text>
+                            </svg>
+                        </div>
+                        <div class="reading-streak pulse">${monthlyProgress} books this month! ${monthlyProgress >= monthlyGoal ? '🎉 Goal Achieved!' : 'Keep going! 🚀'}</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5 style="color:var(--primary); font-family: 'Playfair Display', serif;">Reading Diversity</h5>
+                        <div class="text-center mt-4">
+                            <div class="achievement-badge floating">🌍</div>
+                            <div class="stat-number">${uniqueAuthors}</div>
+                            <div class="stat-label">Unique Authors</div>
+                            <div class="feature-badge">${uniqueAuthors >= 5 ? 'Genre Explorer!' : 'Expand Your Horizons'}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Books & Insights -->
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="stat-card">
+                        <h5 style="color:var(--primary); font-family: 'Playfair Display', serif;">Recently Added Treasures</h5>
+                        <div class="book-grid">
+                            ${recentBooks.map(book => `
+                                <div class="book-cover-small">
+                                    ${book.coverUrl ? 
+                                        `<img src="${book.coverUrl}" alt="${book.title || 'Book'}" onerror="this.style.display='none'; this.parentElement.innerHTML='📚';">` : 
+                                        '📚'
+                                    }
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card insight-card">
+                        <h5 style="color:var(--primary); font-family: 'Playfair Display', serif;">✨ Magical Insights</h5>
+                        <div class="mt-3">
+                            ${generateEnhancedInsights(books, totalBooks, completedBooks, readingBooks, wishlistBooks, uniqueAuthors)}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements & Milestones -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="stat-card">
+                        <h5 style="color:var(--primary); font-family: 'Playfair Display', serif;">🏆 Your Reading Achievements</h5>
+                        <div class="row text-center">
+                            ${generateEnhancedAchievements(books, completedBooks, totalBooks, uniqueAuthors, monthlyProgress)}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Challenge Connection -->
+<div class="row">
+    <div class="col-12">
+        <div class="stat-card" style="background: linear-gradient(135deg, #FFF9F3, #F0F7F0); border: 3px solid #A6B49C;">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div style="font-size: 4rem;" class="floating">🎯</div>
+                </div>
+                <div class="col-md-7">
+                    <h4 style="color:var(--primary); font-family: 'Playfair Display', serif;">Monthly Reading Challenges</h4>
+                    <p class="text-muted mb-2">Complete fun reading prompts, earn exclusive badges, and join the reading adventure!</p>
+                    <div class="feature-badge" style="background: linear-gradient(135deg, #FF6B6B, #FF8E8E);">New themes every month</div>
+                    <div class="feature-badge" style="background: linear-gradient(135deg, #CBB68A, #D9B8A3);">Earn achievement badges</div>
+                    <div class="feature-badge" style="background: linear-gradient(135deg, #A6B49C, #8fa085);">Track your progress</div>
+                </div>
+                <div class="col-md-3 text-center">
+                    <a href="readingchallenge.html" class="btn btn-danger btn-lg pulse" style="padding: 15px 30px; font-weight: 600; border-radius: 25px;">
+                        Join Challenge 🚀
+                    </a>
+                    <small class="text-muted d-block mt-2">Start your reading journey</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        `;
+        
+        showContent(content);
+        
+        // Animate progress circle
+        setTimeout(() => {
+            const circle = document.getElementById('goalProgressCircle');
+            if (circle) {
+                const circumference = 283;
+                const offset = circumference - (goalPercentage / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+            }
+        }, 500);
+    }
+
+    function generateEnhancedInsights(books, total, completed, reading, wishlist, authors) {
+        const insights = [];
+        
+        if (completed > 0) {
+            const rate = Math.round((completed / total) * 100);
+            insights.push(`🌟 You've completed <strong>${rate}%</strong> of your literary collection`);
+        }
+        
+        if (reading > 0) {
+            insights.push(`📖 Currently exploring <strong>${reading}</strong> fascinating book${reading > 1 ? 's' : ''}`);
+        }
+        
+        if (total >= 20) {
+            insights.push(`🏛️ Magnificent! <strong>${total}</strong> books in your personal library`);
+        } else if (total >= 10) {
+            insights.push(`📚 Impressive <strong>${total}</strong>-book collection growing!`);
+        } else if (total > 0) {
+            insights.push(`🌱 Your reading journey begins with <strong>${total}</strong> book${total > 1 ? 's' : ''}`);
+        }
+        
+        if (authors >= 5) {
+            insights.push(`🌍 You're a true genre explorer with <strong>${authors}</strong> different authors`);
+        } else if (authors > 0) {
+            insights.push(`👥 Reading works by <strong>${authors}</strong> talented author${authors > 1 ? 's' : ''}`);
+        }
+        
+        if (wishlist > 0) {
+            insights.push(`💫 <strong>${wishlist}</strong> exciting book${wishlist > 1 ? 's' : ''} waiting on your wishlist`);
+        }
+
+        const currentMonth = new Date().getMonth();
+        const monthlyBooks = books.filter(book => {
+            const addedDate = book.addedAt?.toDate();
+            return addedDate && addedDate.getMonth() === currentMonth;
+        }).length;
+        
+        if (monthlyBooks > 0) {
+            insights.push(`📅 Already added <strong>${monthlyBooks}</strong> book${monthlyBooks > 1 ? 's' : ''} this month!`);
+        }
+        
+        return insights.length > 0 ? 
+            insights.map(i => `<div class="mb-3 p-3" style="background: rgba(166, 180, 156, 0.1); border-radius: 12px; border-left: 3px solid var(--accent);">${i}</div>`).join('') :
+            '<div class="text-muted text-center"><div style="font-size: 2rem;">📖</div>Your reading insights will appear here!</div>';
+    }
+
+    function generateEnhancedAchievements(books, completed, total, authors, monthlyProgress) {
+        const achievements = [];
+        
+        // Collection achievements
+        if (total >= 25) {
+            achievements.push({ icon: '🏛️', title: 'Grand Library', desc: '25+ Book Collection' });
+        } else if (total >= 15) {
+            achievements.push({ icon: '📚', title: 'Book Collector', desc: '15+ Books' });
+        } else if (total >= 5) {
+            achievements.push({ icon: '🌿', title: 'Growing Library', desc: '5+ Books' });
+        }
+        
+        // Reading achievements
+        if (completed >= 10) {
+            achievements.push({ icon: '⚡', title: 'Speed Reader', desc: '10+ Books Read' });
+        } else if (completed >= 5) {
+            achievements.push({ icon: '⭐', title: 'Book Worm', desc: '5+ Books Read' });
+        } else if (completed >= 1) {
+            achievements.push({ icon: '✨', title: 'First Journey', desc: 'First Book Finished' });
+        }
+        
+        // Diversity achievements
+        if (authors >= 10) {
+            achievements.push({ icon: '🌎', title: 'Global Reader', desc: '10+ Authors' });
+        } else if (authors >= 5) {
+            achievements.push({ icon: '🌍', title: 'Genre Explorer', desc: '5+ Authors' });
+        } else if (authors >= 3) {
+            achievements.push({ icon: '🏔️', title: 'Curious Mind', desc: '3+ Authors' });
+        }
+        
+        // Monthly achievements
+        if (monthlyProgress >= 5) {
+            achievements.push({ icon: '🚀', title: 'Monthly Champion', desc: '5+ Books This Month' });
+        } else if (monthlyProgress >= 3) {
+            achievements.push({ icon: '📈', title: 'On Fire', desc: '3+ Books This Month' });
+        }
+        
+        // Special achievements
+        const hasLongBook = books.some(b => b.pageCount > 500);
+        if (hasLongBook) {
+            achievements.push({ icon: '🏔️', title: 'Mountain Climber', desc: 'Read a Long Book' });
+        }
+        
+        if (achievements.length === 0) {
+            return `
+                <div class="col-12">
+                    <div class="text-center">
+                        <div style="font-size: 4rem;" class="floating">📖</div>
+                        <h5>Your Achievement Journey Begins</h5>
+                        <p class="text-muted">Start reading to unlock amazing achievements!</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        return achievements.map(a => `
+            <div class="col-lg-2 col-md-3 col-4 mb-4">
+                <div class="achievement-badge">${a.icon}</div>
+                <h6 style="color:var(--primary); font-size: 0.9rem;">${a.title}</h6>
+                <small class="text-muted" style="font-size: 0.75rem;">${a.desc}</small>
+            </div>
+        `).join('');
+    }
+
+    function showContent(html) {
+        document.getElementById('statsContent').innerHTML = html;
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', initPage);
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+        setTimeout(initPage, 100);
+    }
+  </script>
+  <!-- Easter Egg Component -->
+<div id="easter-egg-container"></div>
+<script>
+    // Load easter egg functionality
+    fetch('easter-egg.html')
+        .then(response => response.text())
+        .then(html => {
+            // Create a temporary container to parse the HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            
+            // Extract and execute the script
+            const script = tempDiv.querySelector('script');
+            if (script) {
+                const newScript = document.createElement('script');
+                newScript.textContent = script.textContent;
+                document.head.appendChild(newScript);
+            }
+        })
+        .catch(err => console.error('Failed to load easter egg:', err));
+</script>
+<!-- Easter Egg Script -->
+<script src="easter-egg.js"></script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile | FaeReads🌻</title>
+  <link rel="icon" type="image/png" href="../images/faereads-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+ <style>
+    :root {
+      --deep-brown: #654C52;
+      --soft-mauve: #B99099;
+      --light-cream: #E8DDDD;
+      --rich-burgundy: #704A4C;
+      --vibrant-berry: #762E3F;
+      --warm-tan: #D4BFB0;
+    }
+
+    body {
+      background: url('../images/profile-bg.jpeg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Floating Background Decorations */
+    .floating-books {
+      position: fixed;
+      font-size: 1.5rem;
+      opacity: 0.1;
+      z-index: -1;
+      animation: floatAround 20s infinite linear;
+      color: var(--rich-burgundy);
+    }
+
+    @keyframes floatAround {
+      0% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-20px) rotate(90deg); }
+      50% { transform: translateY(0px) rotate(180deg); }
+      75% { transform: translateY(20px) rotate(270deg); }
+      100% { transform: translateY(0px) rotate(360deg); }
+    }
+
+    /* Profile Card Makeover */
+    .profile-card {
+      background: url('../images/hero-bg.jpeg');
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 12px 40px rgba(101, 76, 82, 0.15);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--vibrant-berry), var(--soft-mauve), var(--rich-burgundy));
+      animation: gradientShift 3s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .profile-picture {
+      width: 140px;
+      height: 140px;
+      border: 4px solid transparent;
+      background: 
+        linear-gradient(white, white) padding-box,
+        linear-gradient(45deg, var(--vibrant-berry), var(--soft-mauve)) border-box;
+      border-radius: 50%;
+      animation: pictureGlow 2s ease-in-out infinite alternate;
+      object-fit: cover;
+    }
+
+    @keyframes pictureGlow {
+      from { box-shadow: 0 0 20px rgba(118, 46, 63, 0.3); }
+      to { box-shadow: 0 0 30px rgba(185, 144, 153, 0.4); }
+    }
+
+    .username {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, var(--rich-burgundy), var(--vibrant-berry));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 700;
+      font-size: 2.2rem;
+      margin: 1rem 0;
+    }
+
+    .username:hover {
+      transform: scale(1.05);
+      text-shadow: 0 5px 15px rgba(118, 46, 63, 0.2);
+    }
+
+    .bio-bubble {
+      background: linear-gradient(135deg, var(--light-cream), #FFFFFF);
+      border-radius: 20px;
+      padding: 1.2rem 1.8rem;
+      position: relative;
+      max-width: 320px;
+      margin: 1rem auto;
+      border: 2px solid var(--soft-mauve);
+      box-shadow: 0 4px 15px rgba(185, 144, 153, 0.2);
+    }
+
+    .bio-bubble::after {
+      content: '📖';
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.4rem;
+      background: var(--light-cream);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--soft-mauve);
+    }
+
+    /* Fun Stats Section */
+    .stats-section {
+      background: url('../images/hero-bg.jpeg');
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(101, 76, 82, 0.12);
+      margin: 2rem 0;
+      border: 1px solid rgba(185, 144, 153, 0.2);
+    }
+
+    .stats-section h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--rich-burgundy);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      transition: all 0.4s ease;
+      border-radius: 16px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      background: #E8DDDD;
+      border: 1px solid transparent;
+      height: 100%;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-8px);
+      background: #b99099;
+      box-shadow: 0 12px 30px rgba(118, 46, 63, 0.15);
+      border: 1px solid var(--soft-mauve);
+    }
+
+    .stat-item:hover::before {
+      content: attr(data-fun-fact);
+      position: absolute;
+      bottom: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--rich-burgundy);
+      color: #E8DDDD;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      z-index: 10;
+      border: 1px solid var(--soft-mauve);
+    }
+
+    .stat-item:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--rich-burgundy);
+    }
+
+    .stat-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+      background: #704A4C;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, var(--rich-burgundy), var(--vibrant-berry));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .stat-label {
+      color: var(--deep-brown);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Reading Superpower Section */
+    .superpower-card {
+      background: #654C52;
+      color: #b99099;
+      border-radius: 20px;
+      padding: 1.8rem;
+      text-align: center;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(118, 46, 63, 0.3);
+    }
+
+    .superpower-card::before {
+      content: '⚡';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 2rem;
+      opacity: 0.3;
+    }
+
+    .superpower-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    /* Badge Section Enhancement */
+    .badge-section {
+      background: url('../images/hero-bg.jpeg');
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(101, 76, 82, 0.12);
+      margin: 2rem 0;
+      border: 1px solid rgba(185, 144, 153, 0.2);
+    }
+
+    .badge-section h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--rich-burgundy);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-card {
+      background: var(--light-cream);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 2px solid var(--soft-mauve);
+      transition: all 0.3s ease;
+      height: 100%;
+      position: relative;
+    }
+
+    .badge-card.locked {
+      opacity: 0.7;
+      background: linear-gradient(135deg, #f8f9fa, var(--light-cream));
+    }
+
+    .badge-card.earned {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--light-cream), white) padding-box,
+                  linear-gradient(135deg, var(--vibrant-berry), var(--soft-mauve)) border-box;
+      animation: badgeGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes badgeGlow {
+      from { box-shadow: 0 4px 15px rgba(118, 46, 63, 0.3); }
+      to { box-shadow: 0 6px 25px rgba(185, 144, 153, 0.4); }
+    }
+
+    .badge-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--deep-brown), var(--rich-burgundy));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .badge-card.earned .badge-icon {
+      background: linear-gradient(135deg, var(--vibrant-berry), var(--soft-mauve));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge-title {
+      font-weight: 700;
+      color: var(--rich-burgundy);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .badge-desc {
+      color: var(--deep-brown);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    /* Next Badge Preview */
+    .next-badge-preview {
+      background: linear-gradient(135deg, var(--light-cream), #f8f9fa);
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      border: 2px dashed var(--soft-mauve);
+    }
+
+    .next-badge-preview h6 {
+      color: var(--vibrant-berry);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Enhanced Buttons */
+    .btn-outline-danger {
+      border-color: var(--vibrant-berry);
+      color: var(--vibrant-berry);
+      transition: all 0.3s ease;
+      border-width: 2px;
+      font-weight: 600;
+      border-radius: 20px;
+    }
+
+    .btn-outline-danger:hover {
+      background-color: var(--vibrant-berry);
+      border-color: var(--vibrant-berry);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(118, 46, 63, 0.3);
+    }
+
+    .btn-danger {
+      background-color: var(--vibrant-berry);
+      border-color: var(--vibrant-berry);
+      transition: all 0.3s ease;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.6rem 1.5rem;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--rich-burgundy);
+      border-color: var(--rich-burgundy);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(118, 46, 63, 0.3);
+    }
+
+    /* Fun Easter Eggs */
+    .easter-egg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--vibrant-berry), var(--soft-mauve));
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(118, 46, 63, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .easter-egg:hover {
+      transform: scale(1.1) rotate(15deg);
+      box-shadow: 0 8px 25px rgba(118, 46, 63, 0.5);
+    }
+
+    /* Colorful Dividers */
+    .fun-divider {
+      height: 3px;
+      background: linear-gradient(90deg, var(--vibrant-berry), var(--soft-mauve), var(--rich-burgundy), var(--deep-brown));
+      border: none;
+      margin: 2.5rem 0;
+      border-radius: 10px;
+      animation: gradientShift 3s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    /* Enhanced Modal */
+    .modal-content {
+      background: linear-gradient(135deg, #FFFFFF, var(--light-cream));
+      border: 2px solid var(--soft-mauve);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(101, 76, 82, 0.3);
+    }
+
+    .modal-header {
+      border-bottom: 2px solid var(--light-cream);
+      padding: 1.5rem 1.5rem 1rem;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--rich-burgundy);
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    /* Avatar Selection Styles */
+    .avatar-option {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .avatar-option:hover {
+      transform: scale(1.1);
+      border-color: var(--soft-mauve);
+    }
+
+    .avatar-option.selected {
+      border-color: var(--vibrant-berry);
+      box-shadow: 0 4px 15px rgba(118, 46, 63, 0.3);
+      transform: scale(1.1);
+    }
+
+    /* Form Controls */
+    .form-control {
+      border: 2px solid var(--soft-mauve);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-control:focus {
+      border-color: var(--vibrant-berry);
+      box-shadow: 0 0 0 0.2rem rgba(118, 46, 63, 0.15);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .profile-picture {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .username {
+        font-size: 1.8rem;
+      }
+      
+      .stat-number {
+        font-size: 2rem;
+      }
+      
+      .stat-icon {
+        font-size: 2.2rem;
+      }
+      
+      .bio-bubble {
+        max-width: 280px;
+        padding: 1rem 1.5rem;
+      }
+      
+      .profile-card,
+      .stats-section,
+      .badge-section {
+        padding: 1.5rem;
+        margin: 1rem 0;
+      }
+      
+      .floating-books {
+        display: none; /* Hide on mobile for better performance */
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 15px;
+      }
+      
+      .stat-item {
+        padding: 1rem 0.5rem;
+      }
+      
+      .badge-card {
+        padding: 1rem;
+      }
+    }
+
+    /* Loading Animation */
+    .loading-skeleton {
+      background: linear-gradient(90deg, var(--light-cream) 25%, #FFFFFF 50%, var(--light-cream) 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border-radius: 8px;
+    }
+
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Text Colors */
+    .text-muted {
+      color: var(--deep-brown) !important;
+      opacity: 0.8;
+    }
+
+    .text-danger {
+      color: var(--vibrant-berry) !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating Background Books -->
+  <div class="floating-books" style="top: 10%; left: 5%;">📚</div>
+  <div class="floating-books" style="top: 20%; right: 8%; animation-delay: -5s;">📖</div>
+  <div class="floating-books" style="top: 60%; left: 7%; animation-delay: -10s;">✨</div>
+  <div class="floating-books" style="top: 40%; right: 5%; animation-delay: -15s;">🌟</div>
+
+  <!-- Easter Egg Button -->
+  <button class="easter-egg" onclick="showFunFact()">🎁</button>
+
+  <!-- Navbar -->
+  <div id="navbar-placeholder"></div>
+  <script>
+    fetch("navbar.html")
+      .then(r => r.ok ? r.text() : Promise.reject(r.status))
+      .then(html => { document.getElementById("navbar-placeholder").innerHTML = html; })
+      .catch(err => console.error("Navbar load error:", err));
+  </script>
+
+  <main class="container mt-5 mb-5" style="max-width:800px">
+    <!-- Profile Card -->
+    <div class="profile-card text-center">
+      <img id="profileImagePreview" 
+           src="../images/avatars/default-avatar.png" 
+           class="profile-picture rounded-circle mb-4">
+
+      <h1 id="displayName" class="username mb-3" onclick="rotateUsername()">Username</h1>
+      
+      <p id="displayEmail" class="text-muted mb-3">user@example.com</p>
+      
+      <div class="bio-bubble mb-3">
+        <p id="displayBio" class="mb-0">Bio goes here...</p>
+      </div>
+      
+      <p id="lastUpdate" class="text-muted small mb-3"></p>
+
+      <button class="btn btn-outline-danger px-4" data-bs-toggle="modal" data-bs-target="#editProfileModal" style="border-radius:20px;">
+        ✏️ Edit Profile
+      </button>
+    </div>
+
+    <hr class="fun-divider">
+
+    <!-- Reading Stats with Fun Labels -->
+    <div class="stats-section">
+      <h3 class="text-center mb-4" style="font-family:'Playfair Display',serif; color:var(--primary-brown);">
+        📊 Your Reading Realm
+      </h3>
+      <div class="row text-center">
+        <div class="col-md-4 mb-3">
+          <div class="stat-item" data-fun-fact="That's a whole bookshelf!">
+            <div class="stat-icon">📚</div>
+            <div class="stat-number" id="totalBooks">0</div>
+            <div class="stat-label">Book Dragon</div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="stat-item" data-fun-fact="So many adventures await!">
+            <div class="stat-icon">📖</div>
+            <div class="stat-number" id="readingBooks">0</div>
+            <div class="stat-label">Current Quests</div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="stat-item" data-fun-fact="You're on fire!">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-number" id="completedBooks">0</div>
+            <div class="stat-label">Completed Journeys</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reading Superpower -->
+    <div class="superpower-card">
+      <div class="superpower-title" id="readingSuperpower">Your Reading Superpower</div>
+      <p class="mb-0" id="superpowerDescription">Discovering your unique reading style...</p>
+    </div>
+
+    <hr class="fun-divider">
+
+    <!-- Badge Showcase -->
+    <div class="badge-section">
+      <h3 class="text-center mb-4" style="font-family:'Playfair Display',serif; color:var(--primary-brown);">
+        🏆 Your Achievement Treasures
+      </h3>
+      <div class="row g-3" id="badgesContainer">
+        <!-- Badges will be loaded here -->
+      </div>
+      
+      <!-- Next Badge Preview -->
+      <div class="next-badge-preview">
+        <h6 class="mb-2">🎯 Next Treasure Unlock</h6>
+        <p class="small mb-0" id="nextBadgePreview">Keep reading to discover your next badge!</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="dashboard.html" class="btn btn-outline-danger px-4" style="border-radius:20px;">
+        ⬅ Back to Dashboard
+      </a>
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal (keep original) -->
+  <div class="modal fade" id="editProfileModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content p-3" style="background-color:#FFF9F3; border-radius:16px;">
+        <div class="modal-header" style="border-bottom:1px solid #E6D5C3;">
+          <h5 class="modal-title" style="font-family:'Playfair Display',serif; color:#4B3A2F;">Edit Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="avatarPreviewModal" src="../images/avatars/default-avatar.png" 
+               class="rounded-circle mb-3" style="width:100px;height:100px;object-fit:cover;border:2px solid #E6D5C3;">
+          <p style="color:#4B3A2F; font-weight:500;">Choose Your Avatar</p>
+          <div id="avatarSelection" class="d-flex justify-content-center flex-wrap gap-2 mb-3"></div>
+          <div class="mb-3">
+            <input type="text" id="profileName" class="form-control text-center" 
+                   placeholder="Enter your username" style="border-radius:10px; border:1px solid #E6D5C3;">
+          </div>
+          <div class="mb-3">
+            <textarea id="profileBio" class="form-control text-center" rows="3" 
+                      placeholder="Tell us about your reading journey..." 
+                      style="border-radius:10px; border:1px solid #E6D5C3;"></textarea>
+          </div>
+          <button id="saveProfileBtn" class="btn btn-danger px-4" style="border-radius:10px;">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase & Scripts (keep original) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../script.js"></script>
+
+  <script>
+    // Enhanced JavaScript with new features
+    document.addEventListener('DOMContentLoaded', function() {
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      
+      // Available avatars
+      const avatars = [
+        'default-avatar.png',
+        'avatar1.png', 'avatar2.png', 'avatar3.png', 'avatar4.png',
+        'avatar5.png', 'avatar6.png', 'avatar7.png', 'avatar8.png',
+         'avatar9.png', 'avatar10.png'
+      ];
+
+      // Badge definitions
+      const badgeDefinitions = [
+        { id: 'first_book', icon: 'fas fa-book', title: 'Book Worm', description: 'Read your first book', requiredCount: 1 },
+        { id: 'genre_explorer', icon: 'fas fa-compass', title: 'Genre Explorer', description: 'Read 3 different genres', requiredCount: 3 },
+        { id: 'completionist', icon: 'fas fa-trophy', title: 'Completionist', description: 'Complete 10 books', requiredCount: 10 },
+        { id: 'book_collector', icon: 'fas fa-books', title: 'Book Collector', description: 'Add 10 books to your collection', requiredCount: 10 },
+        { id: 'streak_keeper', icon: 'fas fa-fire', title: 'Streak Keeper', description: '7-day reading streak', requiredCount: 7 },
+        { id: 'speed_reader', icon: 'fas fa-bolt', title: 'Speed Reader', description: 'Finish a book in 3 days', requiredCount: 1 },
+        { id: 'social_reader', icon: 'fas fa-users', title: 'Social Reader', description: 'Join a book club', requiredCount: 1 },
+        { id: 'night_owl', icon: 'fas fa-moon', title: 'Night Owl', description: 'Read past midnight', requiredCount: 1 }
+      ];
+
+      let currentUser = null;
+
+      // Fun Easter Egg Function
+      window.showFunFact = function() {
+        const funFacts = [
+          "Did you know? The average person reads 12 books per year!",
+          "Reading 6 minutes a day can reduce stress by 68%! 📚",
+          "The longest novel ever has 2.1 million words!",
+          "You're building your very own mind palace with every book! 🏰",
+          "Books are like passports to infinite worlds! ✈️"
+        ];
+        const randomFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+        showAlert(`🎉 Fun Fact: ${randomFact}`, 'info');
+      };
+
+      // Username Easter Egg
+      window.rotateUsername = function() {
+        const username = document.getElementById('displayName');
+        username.style.transform = 'rotate(5deg)';
+        setTimeout(() => {
+          username.style.transform = 'rotate(-5deg)';
+          setTimeout(() => {
+            username.style.transform = 'rotate(0deg)';
+          }, 200);
+        }, 200);
+        showAlert("✨ You discovered a secret! Keep being awesome!", 'success');
+      };
+
+      // Determine Reading Superpower
+      function determineReadingSuperpower(totalBooks, readingBooks, completedBooks) {
+        const superpowers = [
+          { 
+            name: "Story Explorer", 
+            description: "You love discovering new worlds and characters!",
+            condition: readingBooks >= 3
+          },
+          { 
+            name: "Book Completionist", 
+            description: "You have the amazing ability to finish what you start!",
+            condition: completedBooks >= 5
+          },
+          { 
+            name: "Rapid Reader", 
+            description: "You devour books at lightning speed!",
+            condition: totalBooks >= 10
+          },
+          { 
+            name: "Balanced Bibliophile", 
+            description: "You maintain the perfect reading balance!",
+            condition: readingBooks > 0 && completedBooks > 0
+          }
+        ];
+
+        const earnedSuperpowers = superpowers.filter(sp => sp.condition);
+        
+        if (earnedSuperpowers.length > 0) {
+          const superpower = earnedSuperpowers[0];
+          document.getElementById('readingSuperpower').textContent = superpower.name;
+          document.getElementById('superpowerDescription').textContent = superpower.description;
+        } else {
+          document.getElementById('readingSuperpower').textContent = "Rising Reader";
+          document.getElementById('superpowerDescription').textContent = "Your reading journey is just beginning! Every page turns you into a better reader.";
+        }
+      }
+
+      // Update Next Badge Preview
+      function updateNextBadgePreview(userBadges) {
+        const nextBadge = badgeDefinitions.find(badge => !userBadges[badge.id]?.earned);
+        if (nextBadge) {
+          document.getElementById('nextBadgePreview').textContent = 
+            `${nextBadge.title}: ${nextBadge.description}`;
+        } else {
+          document.getElementById('nextBadgePreview').textContent = 
+            "You've collected all the badges! You're a reading legend! 🌟";
+        }
+      }
+
+      // Load avatar selection
+      function loadAvatarSelection() {
+        const container = document.getElementById('avatarSelection');
+        container.innerHTML = '';
+        
+        avatars.forEach(avatar => {
+          const img = document.createElement('img');
+          img.src = `../images/avatars/${avatar}`;
+          img.className = 'avatar-option rounded-circle';
+          img.style.cssText = 'width:50px;height:50px;object-fit:cover;cursor:pointer;border:2px solid transparent;';
+          img.addEventListener('click', () => selectAvatar(avatar));
+          container.appendChild(img);
+        });
+      }
+
+      // Select avatar
+      function selectAvatar(avatar) {
+        const preview = document.getElementById('avatarPreviewModal');
+        preview.src = `../images/avatars/${avatar}`;
+        
+        document.querySelectorAll('.avatar-option').forEach(img => {
+          img.style.borderColor = img.src.includes(avatar) ? '#4B3A2F' : 'transparent';
+        });
+      }
+
+      // Load and display badges
+      function loadBadges(userId) {
+        const container = document.getElementById('badgesContainer');
+        container.innerHTML = '';
+
+        db.collection('userBadges').doc(userId).get().then(doc => {
+          const userBadges = doc.exists ? doc.data() : {};
+          
+          updateNextBadgePreview(userBadges);
+          
+          badgeDefinitions.forEach(badge => {
+            const badgeElem = document.createElement('div');
+            badgeElem.className = 'col-6 col-md-4 col-lg-3';
+            
+            const isEarned = userBadges[badge.id] && userBadges[badge.id].earned;
+            const currentCount = userBadges[badge.id] ? userBadges[badge.id].currentCount : 0;
+            
+            badgeElem.innerHTML = `
+              <div class="badge-card ${isEarned ? 'earned' : 'locked'}">
+                <div class="badge-icon">
+                  <i class="${badge.icon}"></i>
+                </div>
+                <div class="badge-title">${badge.title}</div>
+                <div class="badge-desc">${badge.description}</div>
+                ${!isEarned ? `<small class="text-muted">${currentCount}/${badge.requiredCount}</small>` : ''}
+              </div>
+            `;
+            
+            container.appendChild(badgeElem);
+          });
+        }).catch(error => {
+          console.error('Error loading badges:', error);
+        });
+      }
+
+      // Load user reading stats
+      function loadUserStats(userId) {
+        db.collection('books').where('userId', '==', userId).get().then(snapshot => {
+          const totalBooks = snapshot.size;
+          let readingBooks = 0;
+          let completedBooks = 0;
+
+          snapshot.forEach(doc => {
+            const book = doc.data();
+            const progress = book.progress || 0;
+            
+            if (progress === 100) {
+              completedBooks++;
+            } else if (progress > 0) {
+              readingBooks++;
+            }
+          });
+
+          document.getElementById('totalBooks').textContent = totalBooks;
+          document.getElementById('readingBooks').textContent = readingBooks;
+          document.getElementById('completedBooks').textContent = completedBooks;
+
+          determineReadingSuperpower(totalBooks, readingBooks, completedBooks);
+          updateBadgeProgress(userId, totalBooks, completedBooks);
+        });
+      }
+
+      // Update badge progress
+      function updateBadgeProgress(userId, totalBooks, completedBooks) {
+        const updates = {};
+        
+        if (totalBooks >= 1) {
+          updates.first_book = { earned: true, currentCount: totalBooks, earnedAt: firebase.firestore.FieldValue.serverTimestamp() };
+        }
+        
+        if (completedBooks >= 3) {
+          updates.genre_explorer = { earned: true, currentCount: completedBooks, earnedAt: firebase.firestore.FieldValue.serverTimestamp() };
+        }
+
+        if (Object.keys(updates).length > 0) {
+          db.collection('userBadges').doc(userId).set(updates, { merge: true });
+        }
+      }
+
+      // Load user profile
+      function loadUserProfile() {
+        const user = auth.currentUser;
+        if (!user) {
+          window.location.href = 'login.html';
+          return;
+        }
+
+        currentUser = user;
+        document.getElementById('displayEmail').textContent = user.email;
+
+        db.collection('users').doc(user.uid).get().then(doc => {
+          if (doc.exists) {
+            const data = doc.data();
+            
+            document.getElementById('displayName').textContent = data.displayName || 'User';
+            document.getElementById('displayBio').textContent = data.bio || 'No bio yet. Share your reading journey!';
+            document.getElementById('profileImagePreview').src = `../images/avatars/${data.avatar || 'default-avatar.png'}`;
+            
+            document.getElementById('profileName').value = data.displayName || '';
+            document.getElementById('profileBio').value = data.bio || '';
+            document.getElementById('avatarPreviewModal').src = `../images/avatars/${data.avatar || 'default-avatar.png'}`;
+            
+            if (data.lastUpdated) {
+              const date = data.lastUpdated.toDate();
+              document.getElementById('lastUpdate').textContent = `Last updated: ${date.toLocaleDateString()}`;
+            }
+
+            loadUserStats(user.uid);
+            loadBadges(user.uid);
+          } else {
+            createUserProfile(user);
+          }
+        }).catch(error => {
+          console.error('Error loading profile:', error);
+          showAlert('Error loading profile');
+        });
+      }
+
+      // Create user profile
+      function createUserProfile(user) {
+        const userData = {
+          email: user.email,
+          displayName: user.displayName || 'User',
+          bio: 'Welcome to FaeReads! 📚 Share your reading journey with us.',
+          avatar: 'default-avatar.png',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        db.collection('users').doc(user.uid).set(userData)
+          .then(() => {
+            loadUserProfile();
+          })
+          .catch(error => {
+            console.error('Error creating profile:', error);
+            showAlert('Error creating profile');
+          });
+      }
+
+      // Save profile
+      document.getElementById('saveProfileBtn').addEventListener('click', function() {
+        const user = auth.currentUser;
+        if (!user) return;
+
+        const displayName = document.getElementById('profileName').value.trim();
+        const bio = document.getElementById('profileBio').value.trim();
+        const avatar = document.getElementById('avatarPreviewModal').src.split('/').pop();
+
+        if (!displayName) {
+          showAlert('Please enter a username');
+          return;
+        }
+
+        const updateData = {
+          displayName: displayName,
+          bio: bio,
+          avatar: avatar,
+          lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        db.collection('users').doc(user.uid).update(updateData)
+          .then(() => {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editProfileModal'));
+            modal.hide();
+            loadUserProfile();
+            showAlert('Profile updated successfully! ✨');
+          })
+          .catch(error => {
+            console.error('Error updating profile:', error);
+            showAlert('Error updating profile');
+          });
+      });
+
+      // Initialize profile page
+      auth.onAuthStateChanged(user => {
+        if (user) {
+          loadAvatarSelection();
+          loadUserProfile();
+        } else {
+          window.location.href = 'login.html';
+        }
+      });
+    });
+    function selectAvatar(avatar) {
+  const preview = document.getElementById('avatarPreviewModal');
+  preview.src = `../images/avatars/${avatar}`;
+  
+  document.querySelectorAll('.avatar-option').forEach(img => {
+    if (img.src.includes(avatar)) {
+      img.style.borderColor = 'var(--vibrant-berry)';
+      img.style.transform = 'scale(1.1)';
+    } else {
+      img.style.borderColor = 'transparent';
+      img.style.transform = 'scale(1)';
+    }
+  });
+}
+  </script>
+  <!-- Easter Egg Component -->
+<div id="easter-egg-container"></div>
+<script>
+    // Load easter egg functionality
+    fetch('easter-egg.html')
+        .then(response => response.text())
+        .then(html => {
+            // Create a temporary container to parse the HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            
+            // Extract and execute the script
+            const script = tempDiv.querySelector('script');
+            if (script) {
+                const newScript = document.createElement('script');
+                newScript.textContent = script.textContent;
+                document.head.appendChild(newScript);
+            }
+        })
+        .catch(err => console.error('Failed to load easter egg:', err));
+</script>
+<!-- Easter Egg Script -->
+<script src="easter-egg.js"></script>
+</body>
+</html>

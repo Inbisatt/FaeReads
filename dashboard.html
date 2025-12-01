@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard | FaeReads🌻</title>
+  <link rel="icon" type="image/png" href="../images/faereads-logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg-cream:#E8DDDD; /* Napa - warm beige */
+      --deep-brown:#762E3F; /* Tamarind - dark chocolate */
+      --wood-brown:#704A4C; /* Roman Coffee - rich brown */
+      --sage:#6f6f61; /* Flint - muted gray-green */
+      --blush:#4d0a18; /* CabSav - deep burgundy */
+      --gold:#795d4c; /* Roman Coffee as gold accent */
+      --card-bg:#f8f6f2; /* Pure white */
+    }
+    body {
+    background:
+      url('../images/faereaeds-bg.jpeg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+    
+  font-family: 'Poppins', sans-serif;
+  color: #762E3F; /* Tamarind - dark chocolate text */
+  margin: 0;
+  padding: 0;
+}
+
+    /* hero */
+    .hero{
+      text-align:center;
+      background: url('../images/hero-bg.jpeg');
+      background-color:var(--card-bg);
+      border-radius:18px;
+      padding:50px 20px;
+      box-shadow:0 8px 30px rgba(52,21,21,0.15);
+      max-width:900px;
+      margin:40px auto;
+      border: 2px solid #704A4C; /* Roman Coffee border */
+    }
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:2.6rem;
+      margin-bottom:0;
+      color:#762E3F; /* Tamarind */
+    }
+
+    .hero p.subtitle{
+      font-family:'Playfair Display',serif;
+      font-size:1.4rem;
+      color:#704A4C; /* Roman Coffee */
+      margin-top:6px;
+    }
+
+    .hero .btn-group{
+      margin-top:28px;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:14px;
+    }
+
+    .hero .btn{
+      min-width:180px;
+      padding:14px 20px;
+      font-size:1.05rem;
+      border-radius:10px;
+    }
+    
+    /* cards and feature boxes */
+    .feature-box,.card{
+      background: url('../images/feature-bg.jpeg');
+      border-radius:18px !important;
+      box-shadow:0 6px 20px rgba(52,21,21,0.1);
+      background-color:var(--card-bg);
+      text-align:center;
+      margin:auto;
+      border: 2px solid #704A4C; /* Flint border */
+    }
+
+    .feature-box h5,.card h5{
+      font-family:'Playfair Display',serif;
+      color:var(--deep-brown);
+    }
+
+    .feature-box p,.card p{color:#704A4C;font-size:1rem;} /* Roman Coffee */
+
+    .feature-box:hover{transform:translateY(-4px);transition:.2s ease;}
+
+    main.container{max-width:1100px;}
+
+    /* 📚 bookshelf */
+    .bookshelf {
+      background: url('../images/hero-bg.jpeg');
+      background-color: var(--card-bg);
+      border-radius: 18px;
+      padding: 50px 30px 70px;
+      box-shadow: 0 8px 25px rgba(52,21,21,0.12);
+      max-width: 1000px;
+      margin: 70px auto;
+      text-align: center;
+      border: 2px solid #704A4C; /* Roman Coffee border */
+    }
+
+    .bookshelf h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--deep-brown);
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .shelf {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .book-card {
+      background-color: #f8f6f2; /* Very light warm beige */
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(121,93,76,0.15);
+      padding: 14px;
+      width: 150px;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      border: 2px solid #704A4C; /* Flint border */
+    }
+
+   .bookshelf img {
+  width: 120px;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+  border-radius: 10px;
+  border: 2px solid #704A4C; /* Roman Coffee border */
+}
+    .book-card .title {
+      font-family: 'Playfair Display', serif;
+      color: var(--deep-brown);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .book-card .author {
+      color: #704A4C; /* Roman Coffee */
+      font-size: 0.9rem;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(121,93,76,0.25);
+    }
+
+/* All your animations and effects remain exactly the same below */
+/* fade in entire dashboard */
+body {
+  opacity: 0;
+  animation: fadeInBody 1s ease-in forwards;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* gentle floating hover for feature boxes and bookshelf */
+.feature-box,
+.book-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-box:hover,
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(52,21,21,0.2);
+}
+
+/* hero text fade in */
+.hero h1 {
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.hero p.subtitle {
+  animation: fadeInUp 1.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* bookshelf fade in separately */
+.bookshelf {
+  animation: fadeInBookshelf 1.6s ease-in-out;
+}
+
+@keyframes fadeInBookshelf {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* cozy glow for buttons */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  box-shadow: 0 0 15px rgba(121, 93, 76, 0.5); /* Roman Coffee glow */
+  transform: scale(1.03);
+}
+
+    footer{margin-top:60px;color:#795d4c;text-align:center;} /* Roman Coffee */
+    /* fix: make all hero buttons */
+.hero .btn {
+  background-color: transparent !important;
+  border: 2px solid #762E3F !important; /* CabSav - deep burgundy border */
+  color: #762E3F !important; /* CabSav - deep burgundy text */
+}
+
+.hero .btn:hover {
+  background-color: #B99099 !important; /* CabSav - deep burgundy background */
+  color: #E8DDDD !important; /* Napa - warm beige text */
+  transform: scale(1.03);
+}
+.shelf-link {
+  color: var(--deep-brown);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.shelf-link:hover {
+  color: var(--wood-brown);
+  text-decoration: underline;
+}
+.bookshelf-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bookshelf-link:hover .bookshelf {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(52,21,21,0.2);
+  cursor: pointer;
+}
+/* Fix feature boxes to be same height */
+.feature-box {
+    height: 180px; /* Fixed height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-box h5 {
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.feature-box p {
+    margin-bottom: 0;
+    line-height: 1.5;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* More specific fix for logout button */
+main.container .hero .btn-group #logoutBtn.btn-outline-danger:hover {
+  background-color: #B99099!important; /* CabSav - deep burgundy */
+  border-color: #762E3F !important; /* CabSav - deep burgundy */
+  color: #E8DDDD !important; /* Napa - warm beige */
+  transform: scale(1.03) !important;
+}
+
+/* Updated navbar styles to match */
+  .dashboard-navbar {
+    background-color: #341515; /* Tamarind - dark chocolate */
+    padding: 20px 30px;
+    box-shadow: 0 6px 15px rgba(52,21,21,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+  }
+
+  .nav-icon {
+    color: #aca494; /* Napa - warm beige */
+    font-size: 24px;
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-icon:hover {
+    transform: scale(1.2);
+    color: #795d4c; /* Roman Coffee */
+  }
+
+  .brand {
+    color: #aca494; /* Napa - warm beige */
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-logout {
+    background: transparent;
+    border: 1px solid #aca494;
+    border-radius: 25px;
+    padding: 6px 16px;
+    color: #aca494; /* Napa - warm beige */
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .nav-logout:hover {
+    background-color: #795d4c; /* Roman Coffee */
+    color: #aca494; /* Napa - warm beige */
+    transform: scale(1.05);
+  }
+
+  .nav-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 12px;
+  }
+
+  .nav-link {
+    color: #aca494; /* Napa - warm beige */
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #795d4c; /* Roman Coffee */
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #795d4c; /* Roman Coffee */
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<div id="navbar-placeholder"></div>
+<script>
+fetch('dashboard-navbar.html')
+  .then(response => response.text())
+  .then(data => document.getElementById('navbar-placeholder').innerHTML = data);
+</script>
+
+  <main class="container mb-5">
+
+   <!-- centered hero -->
+<section class="hero">
+  <h1>FaeReads</h1>
+  <p class="subtitle">cozy books, careful thoughts</p>
+
+  <div class="btn-group">
+    <a href="mybooks.html" class="btn btn-outline-danger">My Books</a>
+    <a href="readinglist.html" class="btn btn-outline-danger">Reading List</a>
+    <a href="search.html" class="btn btn-outline-secondary">Search</a>
+    <button id="logoutBtn" class="btn btn-outline-danger">Logout</button>
+  </div>
+</section>
+
+   <!-- feature boxes -->
+<section class="row g-4 justify-content-center">
+  <div class="col-md-4">
+    <div class="feature-box p-4">
+      <h5>Browse Collections</h5>
+      <p>Explore curated lists — historical fiction, cozy reads, modern classics.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature-box p-4">
+      <h5>Reading Stats</h5>
+      <p>Track your reading journey, earn bagdges and have fun!</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="feature-box p-4">
+      <h5>Reading Challenges</h5>
+      <p>Monthly prompts to keep your reading rhythm gentle and fun.</p>
+    </div>
+  </div>
+</section>
+
+<a href="bookshelf.html" class="bookshelf-link">
+  <section class="bookshelf">
+    <h2>Your Cozy Shelf</h2>
+    <div class="shelf">
+      <div class="book-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Little_Women_1868_cover.jpg" alt="Little Women">
+        <p class="title">Little Women</p>
+        <p class="author">Louisa May Alcott</p>
+      </div>
+
+      <div class="book-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/The_Secret_Garden_cover_1911.jpg" alt="The Secret Garden">
+        <p class="title">The Secret Garden</p>
+        <p class="author">Frances Hodgson Burnett</p>
+      </div>
+
+      <div class="book-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Pride_and_Prejudice_Title_Page.jpg" alt="Pride and Prejudice">
+        <p class="title">Pride and Prejudice</p>
+        <p class="author">Jane Austen</p>
+      </div>
+    </div>
+  </section>
+</a>
+    <!-- simple footer -->
+    <footer class="mt-5">
+      <p>© 2025 FaeReads • curated with care</p>
+    </footer>
+  </main>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="../script.js"></script>
+<!-- Easter Egg Component -->
+<div id="easter-egg-container"></div>
+<script>
+    // Load easter egg functionality
+    fetch('easter-egg.html')
+        .then(response => response.text())
+        .then(html => {
+            // Create a temporary container to parse the HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            
+            // Extract and execute the script
+            const script = tempDiv.querySelector('script');
+            if (script) {
+                const newScript = document.createElement('script');
+                newScript.textContent = script.textContent;
+                document.head.appendChild(newScript);
+            }
+        })
+        .catch(err => console.error('Failed to load easter egg:', err));
+</script>
+<!-- Easter Egg Script -->
+<script src="easter-egg.js"></script>
+</body>
+</html>
